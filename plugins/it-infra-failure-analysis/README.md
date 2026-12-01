@@ -87,28 +87,38 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-このプラグインは、解析全体を6エージェントで回す。
+このプラグインは、解析全体を5エージェントで回す。
 
 | # | エージェント | 役割 |
 |---:|---|---|
-| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、正本更新、結果統合 |
-| 2 | [intake-agent](agents/intake-agent.md) | 初回申告の記録と顧客向け質問案の作成 |
-| 3 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
-| 4 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
-| 5 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
-| 6 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
+| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、下位診断スキル指示、正本更新、結果統合 |
+| 2 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
+| 3 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
+| 4 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
+| 5 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
 
 ### 進行の基本順序
 
 1. `orchestrator-agent`
-2. `intake-agent`
-3. `material-ingestion-agent`
-4. `material-profiling-agent`
-5. `tool-development-agent`
-6. `log-analysis-agent`
+2. `material-ingestion-agent`
+3. `material-profiling-agent`
+4. `tool-development-agent`
+5. `log-analysis-agent`
+
+初回受付は、`orchestrator-agent`が`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
+
+### 下位診断スキル
+
+解析後半で、次のスキルを`orchestrator-agent`の指示に従って使う。
+
+1. `timeline-correlation`
+2. `knowledge-lookup`
+3. `config-review`
+4. `hypothesis-verification`
+5. `reporting`
 
 各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。  
-6エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
+5エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
 
 ## カスタムエージェントの追加
 

@@ -1,6 +1,6 @@
-# 6エージェント構成と並行実行
+# 5エージェント構成と並行実行
 
-この資料は、`plugins/it-infra-failure-analysis/agents/` の6エージェントが  
+この資料は、`plugins/it-infra-failure-analysis/agents/` の5エージェントが  
 **どう並行し、どう競合を避けるか**を定めるものです。
 
 ---
@@ -10,27 +10,43 @@
 - **少数のエージェント**で解析全体を回す
 - **1案件を最後まで通せる**ようにする
 - **同時並行**で解析を進める
+- **下位診断スキル**を適切に指示する
 - **書き込み競合**を起こさない
 - **質問を止めない**
 
-現在の構成は **6エージェント**です。
+現在の構成は **5エージェント**です。
 
 ---
 
-## 2. 6エージェント一覧
+## 2. 5エージェント一覧
 
 | # | エージェント | 主な役割 | 並行実行 | 主な出力先 |
 |---:|---|---|---|---|
-| 1 | `orchestrator-agent` | 進行管理、並行制御、正本更新 | 常時 | `case/`、`case/status.md` |
-| 2 | `intake-agent` | 初回申告の記録と質問案作成 | 初回 | `case/case.md`、`share/questions/` |
-| 3 | `material-ingestion-agent` | 原本の安全な取り込み | 資料受領後 | `materials/manifest.md`、`workspace-data/extracted/` |
-| 4 | `material-profiling-agent` | 形式・期間・時刻の把握 | 取り込み後 | `materials/inventory.md` |
-| 5 | `tool-development-agent` | 解析プログラムの整備 | 解析と並行 | `programs/` |
-| 6 | `log-analysis-agent` | 集計・対応付け・根拠登録 | 解析並行 | `case/evidence/`、`work/` |
+| 1 | `orchestrator-agent` | 進行管理、並行制御、下位診断スキル指示、正本更新 | 常時 | `case/`、`case/status.md` |
+| 2 | `material-ingestion-agent` | 原本の安全な取り込み | 資料受領後 | `materials/manifest.md`、`workspace-data/extracted/` |
+| 3 | `material-profiling-agent` | 形式・期間・時刻の把握 | 取り込み後 | `materials/inventory.md` |
+| 4 | `tool-development-agent` | 解析プログラムの整備 | 解析と並行 | `programs/` |
+| 5 | `log-analysis-agent` | 集計・対応付け・根拠登録 | 解析並行 | `case/evidence/`、`work/` |
+
+初回受付は、`orchestrator-agent`が`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
 
 ---
 
-## 3. 並行実行の基本ルール
+## 3. 下位診断スキル
+
+解析後半で、次のスキルを`orchestrator-agent`の指示に従って使う。
+
+| スキル | 使う条件 | 主な指示先 |
+|---|---|---|
+| `timeline-correlation` | 複数資料の時刻が揃った | `log-analysis-agent` |
+| `knowledge-lookup` | マニュアルや過去事例が必要 | `log-analysis-agent`または`orchestrator-agent` |
+| `config-review` | 設定とログの整合を確認する | `log-analysis-agent` |
+| `hypothesis-verification` | 仮説と反証を管理する | `orchestrator-agent`または`log-analysis-agent` |
+| `reporting` | 報告書を作る | `orchestrator-agent` |
+
+---
+
+## 4. 並行実行の基本ルール
 
 1. **`orchestrator-agent`だけが`case/`と`case/status.md`を更新する**
 2. **他のエージェントは`work/`、`programs/`、`materials/`など、自分の担当領域だけへ書く**
@@ -41,33 +57,41 @@
 
 ---
 
-## 4. 段階ごとの並行パターン
+## 5. 段階ごとの並行パターン
 
-### 4.1 初回申告だけの段階
+### 5.1 初回申告だけの段階
 
 ```text
 orchestrator-agent
-   ├── intake-agent
-   └── material-ingestion-agent（資料が既にある場合）
+   └── （初回受付スキルを直接使う）
 ```
 
-- `intake-agent`：顧客原文の記録と質問案
-- 資料が既に届いている場合は、`material-ingestion-agent`を並行して使ってよい
-- 資料がまだない場合は、`material-ingestion-agent`は待つ
+- `intake-triage`
+- `customer-intake-ux`
+- `clarifying-questions`
 
-### 4.2 資料が届いた段階
+初回連絡では、次の3つの質問モードから選ぶ。
+
+| モード | 使う条件 | 内容 |
+|---|---|---|
+| `form` | 必須情報を一度に集めたい | 必須項目を列挙し、最後に「その他」の自由記述欄を置く |
+| `single` | 顧客が混乱している、怒っている、ITに不慣れ | 1回に1問だけの短い質問 |
+| `open` | 顧客が文章で説明できる | 1つのテーマについて自由に書いてもらう |
+
+`form`を使う場合は、必要最小限の必須項目だけを並べる。  
+全く別のテーマの質問を1通に混ぜない。
+
+### 5.2 資料が届いた段階
 
 ```text
 orchestrator-agent
-   ├── intake-agent（継続中の場合）
    └── material-ingestion-agent
 ```
 
 - `material-ingestion-agent`：原本の取り込み
-- `intake-agent`がまだ進行中であれば、並行して続けてよい
 - 取り込みが完了するまで、`material-profiling-agent`は待つ
 
-### 4.3 資料調査の段階
+### 5.3 資料調査の段階
 
 ```text
 orchestrator-agent
@@ -76,7 +100,7 @@ orchestrator-agent
 
 - `material-profiling-agent`：形式・期間・時刻表現の把握
 
-### 4.4 解析の段階
+### 5.4 解析の段階
 
 ```text
 orchestrator-agent
@@ -88,21 +112,49 @@ orchestrator-agent
 - `log-analysis-agent`：集計・対応付け・根拠登録
 - 出力ファイルは必ず別にする
 
+### 5.5 下位診断の段階
+
+```text
+orchestrator-agent
+   ├── timeline-correlation
+   ├── knowledge-lookup
+   └── config-review
+```
+
+- これらは、`orchestrator-agent`の指示に従って並行して使える
+- `hypothesis-verification`は、これらの結果が揃ってから使う
+
+### 5.6 最終段階
+
+```text
+orchestrator-agent
+   ├── hypothesis-verification
+   └── reporting
+```
+
+- `hypothesis-verification`：仮説と反証の確定
+- `reporting`：報告書案の作成
+- 両方を同時に開始してよいが、**報告書の確定は仮説検証の後**に行う
+
 ---
 
-## 5. 依存関係
+## 6. 依存関係
 
-| エージェント | 依存するもの | 待つべき条件 |
+| エージェント / スキル | 依存するもの | 待つべき条件 |
 |---|---|---|
-| `intake-agent` | 顧客申告 | なし |
 | `material-ingestion-agent` | `materials/`内の原本 | 原本が存在すること |
 | `material-profiling-agent` | `material-ingestion-agent`の完了 | 資料IDと展開物が確定していること |
 | `tool-development-agent` | 解析要件 | 対象ログの形式が分かっていること |
 | `log-analysis-agent` | 抽出済みの対象ログ | 対象資料IDと期間が確定していること |
+| `timeline-correlation` | 複数資料の時刻 | 各資料の時刻表現が把握されていること |
+| `knowledge-lookup` | 調査対象の仕様 | 対象製品とバージョンが分かっていること |
+| `config-review` | 構成情報とログ | 対象設定とログが揃っていること |
+| `hypothesis-verification` | 根拠と反証 | `case/evidence/`が1件以上あること |
+| `reporting` | 検証済みの結果 | `hypothesis-verification`が終わっていること |
 
 ---
 
-## 6. 書き込み権限
+## 7. 書き込み権限
 
 | パス | 更新してよいエージェント | ルール |
 |---|---|---|
@@ -119,7 +171,7 @@ orchestrator-agent
 
 ---
 
-## 7. 競合を避けるための運用
+## 8. 競合を避けるための運用
 
 1. **出力パスを事前に割り当てる**  
    `orchestrator-agent`が、各エージェントへ書き込み先を指定する。
@@ -141,22 +193,24 @@ orchestrator-agent
 
 ---
 
-## 8. 完了条件
+## 9. 完了条件
 
-6エージェント構成が正しく回っているとは、次の状態を指す。
+5エージェント構成が正しく回っているとは、次の状態を指す。
 
 1. `orchestrator-agent`が常に次のアクションを1つに決めている
-2. 並行してよいエージェントが同時に進み、待つべきものが待っている
-3. `case/`と`case/status.md`が`orchestrator-agent`だけによって更新されている
-4. `case/evidence/`が追記のみで成長している
-5. `work/`内の出力ファイルが一意で、再生成可能である
-6. 未確認事項がすべて`Q-xxx`として残っている
+2. 下位診断スキルの使いどころが指示されている
+3. 並行してよいエージェントとスキルが同時に進み、待つべきものが待っている
+4. `case/`と`case/status.md`が`orchestrator-agent`だけによって更新されている
+5. `case/evidence/`が追記のみで成長している
+6. `work/`内の出力ファイルが一意で、再生成可能である
+7. 未確認事項がすべて`Q-xxx`として残っている
 
 ---
 
-## 9. 改善の観点
+## 10. 改善の観点
 
 - 並行実行によって待ち時間が減ったか
+- 下位診断スキルの指示が明確か
 - 1エージェントあたりの役割が1つに絞れているか
 - 出力先の重複がないか
 - 質問回数が減ったか
