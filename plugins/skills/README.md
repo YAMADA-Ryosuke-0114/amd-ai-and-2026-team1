@@ -15,7 +15,7 @@
 | 順番 | スキル | 役割 |
 |---|---|---|
 | 0 | [intake-triage](intake-triage/SKILL.md) | 初回申告を整理し、次に使うスキルを1つに決める |
-| 1 | [customer-intake-ux](customer-intake-ux/SKILL.md) | 1回1問・操作手順だけの短い質問文を作る |
+| 1 | [customer-intake-ux](customer-intake-ux/SKILL.md) | 1回1問・操作手順だけの短い質問文を、誠意と配慮のある文体で作る |
 | 2 | [workspace-conventions](workspace-conventions/SKILL.md) | フォルダ、ID、根拠、再開手順の共通ルールを定める |
 | 3 | [material-ingestion](material-ingestion/SKILL.md) | 原本を変えずに安全に展開し、台帳へ登録する |
 | 4 | [material-profiling](material-profiling/SKILL.md) | 資料の形式、期間、時刻表現を把握する |
@@ -35,7 +35,7 @@
 3. `customer-intake-ux`
 4. `clarifying-questions`
 
-この段階では、原因を推定しない。顧客が答えやすい1問ずつの質問で、必要情報を揃える。
+この段階では、原因を推定しない。怒っている顧客にも誠意が伝わる1問ずつの質問で、必要情報を揃える。
 
 ### 2. 資料が届いた段階
 
@@ -57,6 +57,7 @@
 
 ## 補助資料
 
+- [顧客へのトーン規則](customer-intake-ux/references/tone.md)
 - [質問順序の設計規則](clarifying-questions/references/question-flow.md)
 - [ルーター代表デモの解析観点](log-analysis/references/network-router-demo.md)
 - [状態ファイルの雛形](workspace-conventions/references/templates.md)
