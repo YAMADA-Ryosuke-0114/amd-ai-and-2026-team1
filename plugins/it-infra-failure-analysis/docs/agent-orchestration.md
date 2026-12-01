@@ -110,7 +110,7 @@ orchestrator-agent
 | `case/evidence/` | 全エージェントが追加可 | 追記のみ、上書き禁止 |
 | `programs/` | `tool-development-agent`のみ | README登録とテスト必須 |
 | `work/` | 全エージェント | 一意なファイル名で並行可 |
-| `share/` | `orchestrator-agent`、`reporting-agent` | 利用者向けの内容のみ |
+| `share/` | `orchestrator-agent`のみ | 利用者向けの内容のみ |
 
 ---
 
