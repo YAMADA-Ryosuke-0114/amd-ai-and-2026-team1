@@ -1,6 +1,6 @@
 # エージェント詳細
 
-この資料は、`plugins/it-infra-failure-analysis/agents/` にある6エージェントの  
+この資料は、`plugins/it-infra-failure-analysis/agents/` にある5エージェントの  
 目的、入力、出力、使用スキル、完了条件、失敗時の扱い、評価観点をまとめたものです。
 
 ---
@@ -13,8 +13,6 @@
    ▼
 orchestrator-agent
    │
-   ├── intake-agent
-   │
    ├── material-ingestion-agent
    │
    ├── material-profiling-agent
@@ -24,12 +22,15 @@ orchestrator-agent
    └── log-analysis-agent
 ```
 
+初回受付は、`orchestrator-agent`が`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
+
 ---
 
 ## 1. orchestrator-agent
 
 ### 目的
-解析全体の進行を管理し、各専門エージェントへ作業を委任する。
+解析全体の進行を管理し、各専門エージェントへ作業を委任する。  
+下位診断スキルの使いどころも、このエージェントが判断して指示する。
 
 ### 入力
 - 顧客の初回申告
@@ -43,16 +44,25 @@ orchestrator-agent
 - `case/status.md`の更新案
 - 各エージェント結果の統合要約
 - 未確認事項のリスト
+- 下位診断スキルの実行指示
 
 ### 使用スキル
 - `workspace-conventions`
 - `intake-triage`
+- `customer-intake-ux`
+- `clarifying-questions`
 - `context-extraction`
+- `timeline-correlation`
+- `knowledge-lookup`
+- `config-review`
+- `hypothesis-verification`
+- `reporting`
 
 ### 完了条件
 - 現在のフェーズが明確になっている
 - 次のアクションが1つに決まっている
 - 各エージェントの結果が根拠ID付きで統合されている
+- 下位診断スキルの使いどころが指示されている
 - 未確認事項が「なし」または`Q-xxx`で示されている
 
 ### 失敗時の扱い
@@ -63,52 +73,13 @@ orchestrator-agent
 ### 評価観点
 - フェーズ遷移が明確か
 - 委任先の選択が適切か
+- 下位診断スキルの指示が適切か
 - `case/status.md`が常に最新か
 - 未確認事項を放置していないか
 
 ---
 
-## 2. intake-agent
-
-### 目的
-初回申告をそのまま記録し、次に聞く1問を顧客向け文面にする。
-
-### 入力
-- 顧客の初回申告
-- 既存の質問`Q-xxx`
-- `case/case.md`
-
-### 出力
-- 顧客向け質問案（`share/questions/Q-xxx.md`）
-- 申告原文の記録案
-- 次に使うスキル名（資料がある場合のみ）
-
-### 使用スキル
-- `workspace-conventions`
-- `intake-triage`
-- `clarifying-questions`
-- `customer-intake-ux`
-
-### 完了条件
-- 顧客原文がそのまま保存されている
-- 1回1問の質問案が作成されている
-- 専門用語と長い説明が除外されている
-- 既存質問と重複していない
-
-### 失敗時の扱い
-- 情報が不足している場合は、`Q-xxx`を登録して待つ
-- 顧客が怒っている場合は、謝罪と配慮の1文を先頭に追加する
-- 資料が既にある場合は、解析工程へ渡す旨を返す
-
-### 評価観点
-- 質問回数が最小か
-- 顧客が答えやすい文面か
-- 原因推定を混ぜていないか
-- 運用側の承認だけで送れるか
-
----
-
-## 3. material-ingestion-agent
+## 2. material-ingestion-agent
 
 ### 目的
 受領資料を原本ごとに安全に展開し、後工程で使える形へ登録する。
@@ -148,7 +119,7 @@ orchestrator-agent
 
 ---
 
-## 4. material-profiling-agent
+## 3. material-profiling-agent
 
 ### 目的
 資料の形式、期間、件数、時刻表現を把握し、解析前の読み方を確定する。
@@ -188,7 +159,7 @@ orchestrator-agent
 
 ---
 
-## 5. tool-development-agent
+## 4. tool-development-agent
 
 ### 目的
 解析に必要なプログラムを、テスト付きで再現可能な形へ整備する。
@@ -228,10 +199,11 @@ orchestrator-agent
 
 ---
 
-## 6. log-analysis-agent
+## 5. log-analysis-agent
 
 ### 目的
-ログを比較可能な集計へ変え、根拠として登録できる形にする。
+ログを比較可能な集計へ変え、根拠として登録できる形にする。  
+必要に応じて、下位診断スキルを使うよう`orchestrator-agent`から指示される。
 
 ### 入力
 - `case/case.md`
@@ -240,6 +212,7 @@ orchestrator-agent
 - `materials/inventory.md`
 - 対象ログの`M-xxx`
 - 既存の`case/evidence/E-xxx.md`
+- `orchestrator-agent`からの下位診断スキル指示
 
 ### 出力
 - `case/evidence/E-xxx.md`
@@ -251,23 +224,30 @@ orchestrator-agent
 - `workspace-conventions`
 - `context-extraction`
 - `log-analysis`
+- `timeline-correlation`
+- `knowledge-lookup`
+- `config-review`
+- `hypothesis-verification`
 
 ### 完了条件
 - 集計結果と反例の両方を確認している
 - 件数、比率、時刻、対象範囲が根拠ファイルに記録されている
 - ログ本文や全件一覧を`case/`へ持ち込んでいない
 - 原因候補を断定せず、更新案として統括エージェントへ渡している
+- 指示された下位診断スキルを、指示どおりに使っている
 
 ### 失敗時の扱い
 - 集計に必要な形式が不明な場合は、`material-profiling-agent`へ戻す
 - 複雑な処理が必要な場合は、`tool-development-agent`へ要件を渡す
 - 反例が見つかった場合は、同じ根拠ID体系で追加登録する
+- 下位診断スキルの指示が不明な場合は、`orchestrator-agent`へ確認を返す
 
 ### 評価観点
 - 最初に見つけた異常で止まっていないか
 - 集計結果が反証まで含めて整理されているか
 - 代表行が出典付きで示されているか
 - 原因推定と観測事実が分離されているか
+- 下位診断スキルの指示に従っているか
 
 ---
 
@@ -290,7 +270,8 @@ orchestrator-agent
 
 1. `orchestrator-agent`の進行管理が破綻していないか
 2. 各エージェントの入出力が明確か
-3. 完了条件が曖昧になっていないか
-4. 失敗時の戻し先が決まっているか
-5. 使用スキルと役割が一致しているか
-6. 未確認事項が`Q-xxx`として残っているか
+3. 下位診断スキルの指示が適切か
+4. 完了条件が曖昧になっていないか
+5. 失敗時の戻し先が決まっているか
+6. 使用スキルと役割が一致しているか
+7. 未確認事項が`Q-xxx`として残っているか
