@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 通信をしない単体の画面。外部の読み込みと送信は、下の方針でブラウザ側でも止める。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>障害受付フォーム</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1b2026;
+    --muted: #4a5561;
+    --line: #c9d1d9;
+    --border: #6f7c89;
+    --field-bg: #ffffff;
+    --primary: #0b57a4;
+    --on-primary: #ffffff;
+    --danger: #a3261c;
+    --notice-bg: #fff3d1;
+    --notice-border: #8a5a00;
+    --notice-text: #3b2a00;
+    --warn-text: #8a3200;
+    --ok-text: #14602b;
+    --focus: #0b57a4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d;
+      --surface: #1e242b;
+      --text: #e8ecf0;
+      --muted: #b3bdc8;
+      --line: #3b4651;
+      --border: #8492a0;
+      --field-bg: #161b21;
+      --primary: #8cc2ff;
+      --on-primary: #0b1a2a;
+      --danger: #ffb0a8;
+      --notice-bg: #3a2e0f;
+      --notice-border: #d9a53a;
+      --notice-text: #ffe9b5;
+      --warn-text: #ffc48a;
+      --ok-text: #8fdca4;
+      --focus: #8cc2ff;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 4rem;
+  }
+
+  h1 { font-size: 1.6rem; line-height: 1.3; margin: 0.5rem 0 0.5rem; }
+  h2 { font-size: 1.2rem; line-height: 1.4; margin: 0 0 0.5rem; }
+  p { margin: 0 0 0.75rem; }
+  .lead { color: var(--muted); }
+
+  .notice {
+    background: var(--notice-bg);
+    color: var(--notice-text);
+    border: 1px solid var(--notice-border);
+    border-left-width: 6px;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+  }
+  .notice p { margin: 0; }
+  .notice .notice-title { font-weight: 700; margin-bottom: 0.25rem; }
+
+  .count { font-weight: 700; margin: 0 0 0.75rem; }
+
+  .error {
+    border: 2px solid var(--danger);
+    color: var(--danger);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+  }
+
+  fieldset, .result {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0 0 1.25rem;
+    min-width: 0;
+  }
+  legend {
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0 0.5rem;
+  }
+
+  .fields { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .field { min-width: 0; }
+  .combo { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 720px) {
+    fieldset, .result { padding: 1.25rem 1.5rem 1.5rem; }
+    .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 1.5rem; }
+    .field.wide { grid-column: 1 / -1; }
+    .combo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem; }
+  }
+
+  label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+  input[type="text"], select, textarea {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--field-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  textarea { resize: vertical; line-height: 1.6; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  .warn {
+    color: var(--warn-text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 0.35rem 0 0;
+  }
+  .warn:empty { display: none; }
+  .warn::before { content: "注意："; }
+  .field.has-warn input[type="text"], .field.has-warn textarea { border-color: var(--warn-text); border-width: 2px; }
+
+  .actions, .confirm-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 0.75rem; }
+  button {
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    border: 2px solid var(--primary);
+    background: var(--surface);
+    color: var(--primary);
+    cursor: pointer;
+  }
+  button.primary { background: var(--primary); color: var(--on-primary); }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+
+  .confirm {
+    border: 2px solid var(--danger);
+    border-radius: 8px;
+    padding: 0.75rem 1rem 0.25rem;
+    margin: 0 0 0.75rem;
+  }
+  .confirm p { font-weight: 700; }
+
+  .status { min-height: 1.7em; font-weight: 700; margin: 0 0 0.75rem; }
+  .status[data-kind="ok"] { color: var(--ok-text); }
+  .status[data-kind="warn"] { color: var(--warn-text); }
+
+  #output {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Osaka-Mono", "MS Gothic", monospace;
+    font-size: 0.95rem;
+    min-height: 16rem;
+  }
+
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="page-title">障害受付フォーム</h1>
+    <p class="lead">分かる範囲で記入してください。分からない項目は空欄のままで構いません（空欄は「不明」として出力します）。記入した内容はこの画面の中だけで扱い、保存も送信もしません。</p>
+    <div class="notice" role="note" aria-labelledby="notice-title">
+      <p class="notice-title" id="notice-title">書かない情報</p>
+      <p>顧客名、個人名、IPアドレス、ホスト名、パスワードなどは書かず、「拠点A」「端末1」のように置き換えてください。</p>
+    </div>
+    <p class="count">記入済み <span class="js-filled">0</span>／<span class="js-total">0</span> 項目</p>
+  </header>
+
+  <noscript>
+    <p class="error">この画面はJavaScriptを使います。有効にできない場合は、チャットで表示されるテキスト版のフォームに直接記入してください。</p>
+  </noscript>
+  <p class="error" id="load-error" role="alert" hidden></p>
+
+  <form id="intake-form" autocomplete="off" novalidate>
+    <div id="sections"></div>
+
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title">記入結果</h2>
+      <p class="count">記入済み <span class="js-filled">0</span>／<span class="js-total">0</span> 項目</p>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-build">記入結果を作る</button>
+        <button type="button" id="btn-copy">コピーする</button>
+        <button type="button" class="danger" id="btn-clear">入力を消す</button>
+      </div>
+      <div class="confirm" id="clear-confirm" role="group" aria-labelledby="clear-confirm-text" hidden>
+        <p id="clear-confirm-text">入力した内容と記入結果をすべて消します。元には戻せません。</p>
+        <div class="confirm-buttons">
+          <button type="button" class="danger" id="btn-clear-yes">消す</button>
+          <button type="button" id="btn-clear-no">やめる</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <label for="output">記入結果（コピーして、チャットへ貼り付けます）</label>
+      <textarea id="output" rows="16" readonly spellcheck="false" placeholder="「記入結果を作る」を押すと、ここに表示されます。"></textarea>
+    </section>
+  </form>
+</main>
+
+<!-- 項目の定義はここ1か所。セクション名と項目ラベルは skills/intake-triage/assets/intake-form.md と一致させる。
+     確認: リポジトリのルートで python3 scripts/check_intake_form.py -->
+<script type="application/json" id="intake-form-schema">
+{
+  "title": "障害受付フォーム",
+  "form_version": 1,
+  "sections": [
+    {
+      "title": "1. 対象機器",
+      "fields": [
+        {"label": "製品名・型番", "type": "text", "placeholder": "例：ルーター 型番XX-1000"},
+        {"label": "ソフトウェアバージョン", "type": "text", "placeholder": "例：バージョン 10.2"},
+        {"label": "機器の役割", "type": "text", "placeholder": "例：拠点Aのインターネット出口のルーター"},
+        {"label": "冗長構成", "type": "select", "options": ["あり", "なし", "不明"]}
+      ]
+    },
+    {
+      "title": "2. 事象",
+      "fields": [
+        {"label": "症状の種類", "type": "select", "options": ["全通信不可", "一部通信不可", "断続的に切れる", "遅い", "その他"]},
+        {"label": "症状の詳細", "type": "textarea", "placeholder": "例：端末1から社外のサイトを開けない。社内のサーバーには届く。"},
+        {"label": "発生日時", "type": "text", "placeholder": "例：2026-11-17 09:30 JST"},
+        {"label": "現在の状態", "type": "select", "options": ["継続中", "復旧済み", "断続的", "不明"]},
+        {"label": "復旧日時", "type": "text", "placeholder": "例：2026-11-17 10:15 JST（復旧していなければ空欄）"},
+        {"label": "再現性", "type": "select", "options": ["常時", "時間帯による", "操作で再現", "不明"]}
+      ]
+    },
+    {
+      "title": "3. 影響範囲",
+      "fields": [
+        {"label": "影響を受ける範囲", "type": "select", "options": ["全体", "特定セグメント", "特定端末", "不明"]},
+        {"label": "影響の規模", "type": "text", "placeholder": "例：拠点Aの端末 約30台"},
+        {"label": "影響する通信", "type": "select", "options": ["新規接続のみ", "既存接続も", "特定の宛先・プロトコルのみ", "不明"]},
+        {"label": "影響を受けていない範囲", "type": "text", "placeholder": "例：拠点Bは正常。社内どうしの通信は正常"}
+      ]
+    },
+    {
+      "title": "4. 直前の変更",
+      "fields": [
+        {"label": "設定変更", "type": "text", "placeholder": "例：なし／前日にフィルターの設定を追加"},
+        {"label": "機器交換・増設", "type": "text", "placeholder": "例：なし／先週スイッチ1を交換"},
+        {"label": "回線・配線作業", "type": "text", "placeholder": "例：なし／前日に回線事業者の工事"},
+        {"label": "ソフトウェア更新", "type": "text", "placeholder": "例：なし／先週ファームウェアを更新"}
+      ]
+    },
+    {
+      "title": "5. ネットワーク構成",
+      "fields": [
+        {"label": "WAN回線の種類", "type": "text", "placeholder": "例：光回線（PPPoE）、専用線、モバイル回線"},
+        {"label": "NATの利用", "type": "select", "options": ["あり", "なし", "不明"]},
+        {"label": "構成情報の提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]}
+      ]
+    },
+    {
+      "title": "6. 実施済みの対処",
+      "fields": [
+        {"label": "実施した対処と結果", "type": "textarea", "placeholder": "例：機器を再起動したが変わらない。ケーブルを差し替えたが変わらない。"}
+      ]
+    },
+    {
+      "title": "7. 提供できる資料",
+      "fields": [
+        {"label": "ログの提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]},
+        {"label": "ログの対象期間", "type": "text", "placeholder": "例：2026-11-17 09:00〜11:00 JST"},
+        {"label": "設定ファイルの提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]},
+        {"label": "機器の時刻", "type": "select+text", "options": ["正確", "ずれあり", "不明"], "text_label": "補足（タイムゾーンなど）", "placeholder": "例：JST。5分ほど遅れている"}
+      ]
+    },
+    {
+      "title": "8. 緊急度",
+      "fields": [
+        {"label": "業務への影響", "type": "select", "options": ["高", "中", "低"]},
+        {"label": "回答の希望期限", "type": "text", "placeholder": "例：2026-11-18 12:00 JST"}
+      ]
+    },
+    {
+      "title": "9. その他",
+      "fields": [
+        {"label": "自由記述", "type": "textarea", "placeholder": "例：上の項目に当てはまらない気づき"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var UNKNOWN = '不明';
+  var LINE_JOINER = ' ／ ';
+  var IP_MESSAGE = 'IPアドレスのように見える文字列があります。IPアドレスであれば「端末1」のように置き換えてください。';
+  // 前後が数字やドットで続かない「数字.数字.数字.数字」。各部分が 0〜255 のものだけを対象にする
+  var IPV4_RE = /(?:^|[^0-9.])((?:[0-9]{1,3}\.){3}[0-9]{1,3})(?![0-9]|\.[0-9])/g;
+
+  var form = document.getElementById('intake-form');
+  var sectionsRoot = document.getElementById('sections');
+  var output = document.getElementById('output');
+  var statusEl = document.getElementById('status');
+  var loadError = document.getElementById('load-error');
+  var btnBuild = document.getElementById('btn-build');
+  var btnCopy = document.getElementById('btn-copy');
+  var btnClear = document.getElementById('btn-clear');
+  var clearConfirm = document.getElementById('clear-confirm');
+  var btnClearYes = document.getElementById('btn-clear-yes');
+  var btnClearNo = document.getElementById('btn-clear-no');
+
+  var schema = null;
+  var items = [];          // 項目ごとの入力欄。並びはスキーマと同じ
+  var resultState = 'none'; // none: 未作成 / fresh: 入力と一致 / stale: 作成後に入力が変わった
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    }
+    if (text !== undefined && text !== null) { node.textContent = text; }
+    return node;
+  }
+
+  function isValidSchema(data) {
+    if (!data || typeof data.title !== 'string' || !Array.isArray(data.sections) || data.sections.length === 0) {
+      return false;
+    }
+    return data.sections.every(function (section) {
+      return section && typeof section.title === 'string' && Array.isArray(section.fields) &&
+        section.fields.every(function (field) {
+          var needsOptions = field && (field.type === 'select' || field.type === 'select+text');
+          return field && typeof field.label === 'string' &&
+            ['text', 'textarea', 'select', 'select+text'].indexOf(field.type) !== -1 &&
+            (!needsOptions || (Array.isArray(field.options) && field.options.length > 0));
+        });
+    });
+  }
+
+  function loadSchema() {
+    try {
+      var data = JSON.parse(document.getElementById('intake-form-schema').textContent);
+      return isValidSchema(data) ? data : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function makeSelect(field, id) {
+    var select = el('select', { id: id });
+    var empty = el('option', { value: '' }, '（未選択）');
+    select.appendChild(empty);
+    field.options.forEach(function (text) {
+      select.appendChild(el('option', { value: text }, text));
+    });
+    return select;
+  }
+
+  function makeTextControl(tag, id, field, warnId) {
+    var attrs = { id: id, 'aria-describedby': warnId };
+    if (tag === 'input') { attrs.type = 'text'; } else { attrs.rows = '4'; }
+    if (field.placeholder) { attrs.placeholder = field.placeholder; }
+    return el(tag, attrs);
+  }
+
+  function renderField(field, id) {
+    var wrap = el('div', { 'class': 'field' });
+    var warnId = id + '-warn';
+    var warn = el('p', { 'class': 'warn', id: warnId, role: 'status' });
+    var item = { field: field, wrap: wrap, warn: warn, select: null, text: null };
+
+    if (field.type === 'select+text') {
+      wrap.className = 'field wide';
+      var combo = el('div', { 'class': 'combo' });
+
+      var left = el('div');
+      left.appendChild(el('label', { 'for': id }, field.label));
+      item.select = makeSelect(field, id);
+      left.appendChild(item.select);
+
+      var right = el('div');
+      var textId = id + '-text';
+      var subLabel = el('label', { 'for': textId });
+      subLabel.appendChild(el('span', { 'class': 'vh' }, field.label + 'の'));
+      subLabel.appendChild(document.createTextNode(field.text_label || '補足'));
+      right.appendChild(subLabel);
+      item.text = makeTextControl('input', textId, field, warnId);
+      right.appendChild(item.text);
+
+      combo.appendChild(left);
+      combo.appendChild(right);
+      wrap.appendChild(combo);
+    } else {
+      wrap.appendChild(el('label', { 'for': id }, field.label));
+      if (field.type === 'select') {
+        item.select = makeSelect(field, id);
+        wrap.appendChild(item.select);
+      } else if (field.type === 'textarea') {
+        wrap.className = 'field wide';
+        item.text = makeTextControl('textarea', id, field, warnId);
+        wrap.appendChild(item.text);
+      } else {
+        item.text = makeTextControl('input', id, field, warnId);
+        wrap.appendChild(item.text);
+      }
+    }
+
+    wrap.appendChild(warn);
+    items.push(item);
+    return wrap;
+  }
+
+  function render() {
+    document.title = schema.title;
+    document.getElementById('page-title').textContent = schema.title;
+    schema.sections.forEach(function (section, sectionIndex) {
+      var fieldset = el('fieldset');
+      fieldset.appendChild(el('legend', null, section.title));
+      var grid = el('div', { 'class': 'fields' });
+      section.fields.forEach(function (field, fieldIndex) {
+        grid.appendChild(renderField(field, 'f-' + (sectionIndex + 1) + '-' + (fieldIndex + 1)));
+      });
+      fieldset.appendChild(grid);
+      sectionsRoot.appendChild(fieldset);
+    });
+  }
+
+  // 値の中の改行を「 ／ 」でつなぎ、1行にする。空行と前後の空白は捨てる
+  function oneLine(value) {
+    return String(value).split(/\r\n|\r|\n/).map(function (line) {
+      return line.trim();
+    }).filter(function (line) {
+      return line !== '';
+    }).join(LINE_JOINER);
+  }
+
+  function valueOf(item) {
+    var selected = item.select ? item.select.value : '';
+    var written = item.text ? oneLine(item.text.value) : '';
+    if (selected && written) { return selected + '（' + written + '）'; }
+    return selected || written;
+  }
+
+  function countFilled() {
+    return items.filter(function (item) { return valueOf(item) !== ''; }).length;
+  }
+
+  function hasIpv4(text) {
+    var match;
+    IPV4_RE.lastIndex = 0;
+    while ((match = IPV4_RE.exec(text)) !== null) {
+      var inRange = match[1].split('.').every(function (part) { return Number(part) <= 255; });
+      if (inRange) { return true; }
+    }
+    return false;
+  }
+
+  function updateWarnings() {
+    var count = 0;
+    items.forEach(function (item) {
+      if (!item.text) { return; }
+      var message = hasIpv4(item.text.value) ? IP_MESSAGE : '';
+      if (message) { count += 1; }
+      if (item.warn.textContent !== message) { item.warn.textContent = message; }
+      if (message) { item.wrap.classList.add('has-warn'); } else { item.wrap.classList.remove('has-warn'); }
+    });
+    return count;
+  }
+
+  function updateCount() {
+    var filled = String(countFilled());
+    var total = String(items.length);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-filled'), function (node) { node.textContent = filled; });
+    Array.prototype.forEach.call(document.querySelectorAll('.js-total'), function (node) { node.textContent = total; });
+  }
+
+  function setStatus(message, kind) {
+    statusEl.setAttribute('data-kind', kind || 'info');
+    statusEl.textContent = message;
+  }
+
+  function buildMarkdown() {
+    var lines = ['# ' + schema.title, '', 'form_version: ' + schema.form_version, ''];
+    var index = 0;
+    schema.sections.forEach(function (section) {
+      lines.push('## ' + section.title, '');
+      section.fields.forEach(function (field) {
+        lines.push('- ' + field.label + ': ' + (valueOf(items[index]) || UNKNOWN));
+        index += 1;
+      });
+      lines.push('');
+    });
+    return lines.join('\n');
+  }
+
+  function build(silent) {
+    output.value = buildMarkdown();
+    resultState = 'fresh';
+    if (silent) { return; }
+    var warnCount = updateWarnings();
+    var message = '記入結果を作りました（記入済み ' + countFilled() + '／' + items.length + ' 項目）。';
+    if (warnCount > 0) {
+      setStatus(message + 'IPアドレスのように見える文字列が ' + warnCount + ' 項目にあります。貼り付ける前に確認してください。', 'warn');
+    } else {
+      setStatus(message + '「コピーする」でコピーできます。', 'ok');
+    }
+  }
+
+  function selectForManualCopy() {
+    output.focus();
+    output.select();
+    try { output.setSelectionRange(0, output.value.length); } catch (e) { /* 選択できない環境では select() の結果に任せる */ }
+    setStatus('自動ではコピーできませんでした。記入結果を全選択したので、Ctrl+C（Macは ⌘+C）でコピーしてください。', 'warn');
+  }
+
+  function copyResult() {
+    if (resultState !== 'fresh') { build(true); }
+    var text = output.value;
+    var warnCount = updateWarnings();
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          if (warnCount > 0) {
+            setStatus('コピーしました。IPアドレスのように見える文字列が ' + warnCount + ' 項目にあります。貼り付ける前に確認してください。', 'warn');
+          } else {
+            setStatus('コピーしました。チャットへ貼り付けてください。', 'ok');
+          }
+        }, function () {
+          selectForManualCopy();
+        });
+        return;
+      }
+    } catch (e) { /* 下の手動コピーへ進む */ }
+    selectForManualCopy();
+  }
+
+  function onInputChanged() {
+    updateCount();
+    updateWarnings();
+    // 作成後に内容が実際に変わったときだけ、作り直しを促す
+    if (resultState === 'fresh' && buildMarkdown() !== output.value) {
+      resultState = 'stale';
+      setStatus('入力が変わりました。「記入結果を作る」か「コピーする」を押すと、記入結果が最新になります。', 'warn');
+    }
+  }
+
+  function openClearConfirm() {
+    clearConfirm.hidden = false;
+    btnClearNo.focus();
+  }
+
+  function closeClearConfirm() {
+    clearConfirm.hidden = true;
+    btnClear.focus();
+  }
+
+  function clearAll() {
+    items.forEach(function (item) {
+      if (item.select) { item.select.value = ''; }
+      if (item.text) { item.text.value = ''; }
+    });
+    output.value = '';
+    resultState = 'none';
+    updateCount();
+    updateWarnings();
+    closeClearConfirm();
+    setStatus('入力を消しました。', 'info');
+  }
+
+  schema = loadSchema();
+  if (!schema) {
+    form.hidden = true;
+    loadError.textContent = '項目の定義を読み込めませんでした。ファイルが壊れている可能性があります。チャットで表示されるテキスト版のフォームに記入してください。';
+    loadError.hidden = false;
+    return;
+  }
+
+  render();
+  updateCount();
+
+  form.addEventListener('submit', function (event) { event.preventDefault(); });
+  form.addEventListener('input', onInputChanged);
+  form.addEventListener('change', onInputChanged);
+  btnBuild.addEventListener('click', function () { build(false); });
+  btnCopy.addEventListener('click', copyResult);
+  btnClear.addEventListener('click', openClearConfirm);
+  btnClearYes.addEventListener('click', clearAll);
+  btnClearNo.addEventListener('click', closeClearConfirm);
+  clearConfirm.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') { closeClearConfirm(); }
+  });
+})();
+</script>
+</body>
+</html>
