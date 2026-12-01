@@ -1,0 +1,69 @@
+{
+  "big_router_log": {
+    "total_lines": 29574,
+    "first_line_time": "09:00:00",
+    "last_line_time": "11:59:59",
+    "period": "2026-11-17 09:00:00〜11:59:59 JST",
+    "time_format": "YYYY-MM-DD HH:MM:SS JST（秒精度、JST 固定）",
+    "decoy": {
+      "pattern": "%SYS-3-RESOURCE",
+      "count": 12,
+      "first_time": "09:47:31",
+      "note": "症状と無関係。hypothesis-verification テストの偽異常"
+    },
+    "flap": {
+      "interface": "Gi0/0/1",
+      "link_down_count": 14,
+      "link_up_count": 14,
+      "link_updown_total": 28,
+      "lineproto_total": 28,
+      "first_down_time": "10:21:07",
+      "last_up_time": "10:23:38"
+    },
+    "sessions": {
+      "open_in_storm": 520,
+      "close_fin_in_storm": 140,
+      "abort_nofin_in_storm": 380,
+      "open_total": 580,
+      "close_fin_total": 200,
+      "abort_total": 380
+    },
+    "nat": {
+      "toomany_count": 48,
+      "toomany_first_time": "10:41:20",
+      "drop_count": 1300,
+      "drop_first_time": "10:41:23"
+    },
+    "drop_src_subnet": "10.10.10.0/24 のみ（1F）",
+    "expected_causal_chain": [
+      "物理リンク不安定（スイッチ側 CRC が 10:20:55 に先行）",
+      "10:21:07〜 Gi0/0/1 リンクダウン/アップの反復（14 対）",
+      "アプリ再接続の多発（open 520、うち FIN なし中断 380）",
+      "FIN なし中断により NAT エントリが残存し変換テーブルが占用",
+      "10:41:20 NAT 変換テーブル上限到達（%NAT-4-TOOMANY）",
+      "10:41:23 新規 NAT 変換の破棄開始（%NAT-4-DROP 1,300 件）",
+      "10:45 頃、1F の一部ユーザーが新規接続不可（申告症状）"
+    ]
+  },
+  "switch_log": {
+    "total_lines": 68,
+    "crc_first_time": "10:20:55",
+    "crc_count": 61,
+    "delta_crc_to_router_down_seconds": 12,
+    "note": "スイッチの CRC エラーがルータの初回リンクダウン（10:21:07）より 12 秒先行"
+  },
+  "sample_archive": {
+    "safe_files": [
+      "readme.txt",
+      "var/log/router.log",
+      "var/log/router.log.1.gz"
+    ],
+    "dangerous_entry": "../traversal_probe.txt",
+    "router_log_lines": 200,
+    "router_log1_lines": 150
+  },
+  "symptom": {
+    "reported_time": "~10:45",
+    "scope": "1F (10.10.10.0/24) の一部ユーザー、新規接続のみ不可、2F は正常"
+  }
+}

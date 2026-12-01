@@ -1,0 +1,35 @@
+! rtr-br01 running-config（ダミー、2026-11-17 時点の抜粋）
+! Cisco IOS-XE 17.9.4
+version 17.9
+hostname rtr-br01
+!
+interface Gi0/0/0
+ description WAN_to_ISP
+ ip address 203.0.113.10 255.255.255.0
+ ip nat outside
+ ip access-group OUTSIDE-IN in
+!
+interface Gi0/0/1
+ description 1F_user_segment
+ ip address 10.10.10.1 255.255.255.0
+ ip nat inside
+!
+interface Gi0/0/2
+ description 2F_user_segment
+ ip address 10.10.20.1 255.255.255.0
+ ip nat inside
+!
+interface Gi0/0/3
+ description Mgmt_segment
+ ip address 10.10.99.1 255.255.255.0
+!
+ip nat inside source list 10 interface Gi0/0/0 overload
+ip nat translation max-entries 30000
+access-list 10 permit 10.10.10.0 0.0.0.255
+access-list 10 permit 10.10.20.0 0.0.0.255
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+!
+line vty 0 4
+ transport input ssh
+end
