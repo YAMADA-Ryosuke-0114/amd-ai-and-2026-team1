@@ -8,6 +8,7 @@
 
 - [plugins/skills/README.md](plugins/skills/README.md)
 - [plugins/skills/skill-map.svg](plugins/skills/skill-map.svg)
+- [plugins/skills/staff-guide.md](plugins/skills/staff-guide.md)
 
 ## 目的
 
