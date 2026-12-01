@@ -2,7 +2,7 @@
 """Tier 0: スキル静的チェック（テスト計画 §3 に基づく）
 
 使い方: python3 scripts/check_skills.py [<skills_dir>]
-デフォルトの対象: <このスクリプトの親>/../plugins/skills
+デフォルトの対象: <このスクリプトの親>/../plugins/it-infra-failure-analysis/skills
 """
 import re
 import sys
@@ -10,7 +10,8 @@ import unicodedata
 from pathlib import Path
 
 EXPECTED_SKILLS = {
-    "workspace-conventions", "material-ingestion", "material-profiling",
+    "intake-triage", "customer-intake-ux", "clarifying-questions",
+    "context-extraction", "workspace-conventions", "material-ingestion", "material-profiling",
     "log-analysis", "tool-development", "timeline-correlation",
     "hypothesis-verification", "config-review", "knowledge-lookup",
     "reporting", "domain-network",
@@ -68,12 +69,14 @@ def check(skill_dir: Path):
     # 0-3 記述規約（誰が実行するかを書いていない）
     # 「〜エージェントが読む」「本スキルの担当者」等の定義は許容し、
     # サブエージェント定義そのものを書いていないかだけ見る
-    if re.search(r"^#{1,2}\s*サブエージェント", text, re.MULTILINE):
+    # 「サブエージェントへ返す形式」のような返却形式の見出しは許容する
+    if re.search(r"^#{1,2}\s*サブエージェント(?!へ返す)", text, re.MULTILINE):
         failures.append(f"{name}: サブエージェント定義（Who）が含まれている。スキルは How のみ")
 
     # 0-4 相互リンク（SKILL.md から参照する同階層ファイル）
     body_no_fm = text[m.end():]
-    for ref in re.findall(r"(?:references/[\w./-]+)", body_no_fm):
+    # 他スキルへの参照（../<skill>/references/...）も含めて解決する
+    for ref in re.findall(r"(?:\.\./[\w-]+/)?references/[\w./-]+", body_no_fm):
         target = skill_dir / ref
         if not target.exists():
             failures.append(f"{name}: 参照ファイルが存在しない: {ref}")
@@ -119,7 +122,7 @@ def check(skill_dir: Path):
 
 def main():
     here = Path(__file__).resolve().parent
-    skills_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "plugins" / "skills"
+    skills_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "plugins" / "it-infra-failure-analysis" / "skills"
 
     dirs = sorted(d for d in skills_dir.iterdir() if d.is_dir())
     actual = {d.name for d in dirs}

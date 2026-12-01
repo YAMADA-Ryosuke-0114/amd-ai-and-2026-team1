@@ -11,7 +11,7 @@
 スキルの規約（フォルダ権限、ID 採番、書式）を厳守してください。
 
 ワークスペース: <絶対パス>/tests/workspaces/<case-XX>
-スキル: <絶対パス>/plugins/skills/<skill-name>/SKILL.md
+スキル: <絶対パス>/plugins/it-infra-failure-analysis/skills/<skill-name>/SKILL.md
 正解値を参照せず、資料からのみ判断すること（tests/fixtures/ground_truth.json は読まない）。
 
 完了したら、次の内容だけを報告してください:

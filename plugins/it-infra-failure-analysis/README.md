@@ -25,6 +25,11 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 | 6 | [log-analysis](skills/log-analysis/SKILL.md) | 集計、対応付け、異常開始点と根拠登録を行う |
 | 7 | [tool-development](skills/tool-development/SKILL.md) | 再現可能な解析プログラムとテストを整備する |
 | 8 | [clarifying-questions](skills/clarifying-questions/SKILL.md) | 質問の内容、順序、優先度を決める |
+| 9 | [timeline-correlation](skills/timeline-correlation/SKILL.md) | 複数のログ・構成変更・申告症状を同じ時間軸に並べ、因果関係の候補を見つける |
+| 10 | [knowledge-lookup](skills/knowledge-lookup/SKILL.md) | マニュアル・公開情報・対応履歴を、出典付き・機密を除いた形で調べる |
+| 11 | [config-review](skills/config-review/SKILL.md) | 設定とログを照合し、既定値に依存している箇所と変更履歴を洗い出す |
+| 12 | [hypothesis-verification](skills/hypothesis-verification/SKILL.md) | 仮説と反証を台帳で管理し、根本原因を判定基準（4点）で判定する |
+| 13 | [reporting](skills/reporting/SKILL.md) | 事実・推測・不明を書き分け、危険操作に警告を付けた報告書を作る |
 
 ## 使い方
 
@@ -50,6 +55,18 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 5. `tool-development`
 
 資料を原本ごと保存し、必要な部分だけを切り取って解析する。
+
+### 3. 原因を特定して報告する段階
+
+次のスキルを追加で使う。
+
+1. `timeline-correlation`
+2. `knowledge-lookup`
+3. `config-review`
+4. `hypothesis-verification`
+5. `reporting`
+
+事象を時間軸に並べ、マニュアルと設定で裏付けを取り、仮説を判定基準で確かめてから報告書にまとめる。報告書は人が確認してから顧客へ送る。
 
 ## フォルダ構成
 
