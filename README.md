@@ -12,6 +12,7 @@
 ## 最初に見るページ
 
 - [スキル一覧](plugins/skills/README.md)
+- [クイックリファレンス](plugins/skills/quick-reference.md)
 - [スキル構成図](plugins/skills/skill-map.svg)
 - [共通ルールの図](plugins/skills/workspace-conventions.svg)
 - [共通ルールの画像](plugins/skills/workspace-conventions.png)

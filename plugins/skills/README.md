@@ -65,6 +65,7 @@
 
 ## 補助資料
 
+- [クイックリファレンス](quick-reference.md)
 - [社員向けガイド](staff-guide.md)
 - [共通ルールの図](workspace-conventions.svg)
 - [顧客へのトーン規則](customer-intake-ux/references/tone.md)
