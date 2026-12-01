@@ -13,10 +13,7 @@
 
 ## 共通ルールの図
 
-ワークスペース全体の進め方と、必ず守るルールは、次の図にまとめている。
-
 - [共通ルールの図（SVG）](workspace-conventions.svg)
-- [共通ルールの画像（PNG）](workspace-conventions.png)
 
 ## スキル構成
 
@@ -57,19 +54,12 @@
 
 資料を原本ごと保存し、必要な部分だけを切り取って解析する。
 
-## ファイル構成の意味
+## 初回スキルに関係する補助資料
 
-- `SKILL.md`：スキル本体。必ず最初に読む
-- `assets/`：顧客へ送る文面や集計依頼の雛形
-- `references/`：詳細な手順や判断基準
-
-## 補助資料
-
-- [クイックリファレンス](quick-reference.md)
-- [社員向けガイド](staff-guide.md)
-- [共通ルールの図](workspace-conventions.svg)
 - [顧客へのトーン規則](customer-intake-ux/references/tone.md)
 - [質問順序の設計規則](clarifying-questions/references/question-flow.md)
 - [機器・経路の推定規則](clarifying-questions/references/device-inference.md)
-- [ルーター代表デモの解析観点](log-analysis/references/network-router-demo.md)
-- [状態ファイルの雛形](workspace-conventions/references/templates.md)
+
+## 検査
+
+- [ルール検査結果](rule-check.md)

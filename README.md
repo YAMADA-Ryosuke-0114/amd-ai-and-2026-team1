@@ -9,15 +9,6 @@
 3. 解析結果を、根拠IDと出典付きで再現できる形に保つ
 4. 怒っている顧客にも、誠意と配慮が伝わる文体で対応する
 
-## 最初に見るページ
-
-- [スキル一覧](plugins/skills/README.md)
-- [クイックリファレンス](plugins/skills/quick-reference.md)
-- [スキル構成図](plugins/skills/skill-map.svg)
-- [共通ルールの図](plugins/skills/workspace-conventions.svg)
-- [共通ルールの画像](plugins/skills/workspace-conventions.png)
-- [社員向けガイド](plugins/skills/staff-guide.md)
-
 ## 全体の流れ
 
 1. **受付**
@@ -62,3 +53,10 @@
 - 大きなファイルの全文読み込みや、件数無制限の出力をしない
 - 本番環境へ接続せず、実機を操作しない
 - 顧客の個人情報や環境情報を外部へ送らない
+
+## 参照
+
+- [スキル一覧](plugins/skills/README.md)
+- [スキル構成図](plugins/skills/skill-map.svg)
+- [共通ルールの図](plugins/skills/workspace-conventions.svg)
+- [ルール検査結果](plugins/skills/rule-check.md)
