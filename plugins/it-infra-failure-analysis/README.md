@@ -70,50 +70,28 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-このプラグインは、解析全体を17エージェントで回す。
+このプラグインは、解析全体を6エージェントで回す。
 
 | # | エージェント | 役割 |
 |---:|---|---|
 | 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、正本更新、結果統合 |
 | 2 | [intake-agent](agents/intake-agent.md) | 初回申告の記録と顧客向け質問案の作成 |
-| 3 | [question-planner-agent](agents/question-planner-agent.md) | 次に聞く1問の選定と重複管理 |
-| 4 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
-| 5 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
-| 6 | [context-extraction-agent](agents/context-extraction-agent.md) | 必要な行だけの有限件数抽出 |
-| 7 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
-| 8 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
-| 9 | [timeline-correlation-agent](agents/timeline-correlation-agent.md) | 時系列整理と因果候補の抽出 |
-| 10 | [hypothesis-verification-agent](agents/hypothesis-verification-agent.md) | 仮説の支持・反証・状態管理 |
-| 11 | [config-review-agent](agents/config-review-agent.md) | 構成・設定・マニュアルの照合 |
-| 12 | [knowledge-lookup-agent](agents/knowledge-lookup-agent.md) | 仕様調査と出典整理 |
-| 13 | [case-history-agent](agents/case-history-agent.md) | 過去事例の類似点・相違点の整理 |
-| 14 | [challenger-agent](agents/challenger-agent.md) | 反証、別の説明、矛盾の指摘 |
-| 15 | [quality-check-agent](agents/quality-check-agent.md) | ルール遵守と形式の検査 |
-| 16 | [risk-warning-agent](agents/risk-warning-agent.md) | 危険操作の検出と承認条件の明示 |
-| 17 | [reporting-agent](agents/reporting-agent.md) | 報告書の作成 |
+| 3 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
+| 4 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
+| 5 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
+| 6 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
 
 ### 進行の基本順序
 
 1. `orchestrator-agent`
 2. `intake-agent`
-3. `question-planner-agent`
-4. `material-ingestion-agent`
-5. `material-profiling-agent`
-6. `context-extraction-agent`
-7. `tool-development-agent`
-8. `log-analysis-agent`
-9. `timeline-correlation-agent`
-10. `hypothesis-verification-agent`
-11. `config-review-agent`
-12. `knowledge-lookup-agent`
-13. `case-history-agent`
-14. `challenger-agent`
-15. `quality-check-agent`
-16. `risk-warning-agent`
-17. `reporting-agent`
+3. `material-ingestion-agent`
+4. `material-profiling-agent`
+5. `tool-development-agent`
+6. `log-analysis-agent`
 
 各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。  
-17エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[17エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
+6エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
 
 ## カスタムエージェントの追加
 
