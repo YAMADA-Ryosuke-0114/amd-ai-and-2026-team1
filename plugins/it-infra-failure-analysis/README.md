@@ -88,6 +88,8 @@ it-infra-failure-analysis/
 5. `tool-development-agent`
 6. `log-analysis-agent`
 
+各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。
+
 ## カスタムエージェントの追加
 
 `agents/` に `<エージェント名>.md` を1つ作る。先頭のフロントマターに `name` と `description` を書き、本文にエージェントへの指示を書く。エージェントは、このプラグインのスキルとフックを使える。
