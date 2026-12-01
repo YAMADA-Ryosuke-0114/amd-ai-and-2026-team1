@@ -72,7 +72,21 @@ it-infra-failure-analysis/
 
 | エージェント | 役割 |
 |---|---|
-| [intake-agent](agents/intake-agent.md) | 初回申告を記録し、次に聞く1問を顧客向け文面にして承認待ちで返す。原因の推定はしない |
+| [orchestrator-agent](agents/orchestrator-agent.md) | 全体の進行管理、各エージェントへの委任、正本の更新、結果の統合 |
+| [intake-agent](agents/intake-agent.md) | 初回申告を記録し、次に聞く1問を顧客向け文面にして承認待ちで返す |
+| [material-ingestion-agent](agents/material-ingestion-agent.md) | 受領資料を原本ごとに安全に展開し、台帳・ハッシュ・枝番IDを登録する |
+| [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式、期間、件数、時刻表現、出典位置を把握する |
+| [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムをテスト付きで作成し、`programs/`へ整備する |
+| [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、代表行抽出、根拠登録を行う |
+
+### 進行の基本順序
+
+1. `orchestrator-agent`
+2. `intake-agent`
+3. `material-ingestion-agent`
+4. `material-profiling-agent`
+5. `tool-development-agent`
+6. `log-analysis-agent`
 
 ## カスタムエージェントの追加
 
