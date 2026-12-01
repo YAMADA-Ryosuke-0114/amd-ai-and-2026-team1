@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title { font: 700 44px system-ui, sans-serif; fill: #0f172a; }
+      .panel-title { font: 700 32px system-ui, sans-serif; fill: #0f172a; }
+      .box-title { font: 700 28px system-ui, sans-serif; fill: #0f172a; }
+      .box-sub { font: 400 22px system-ui, sans-serif; fill: #475569; }
+      .note { font: 400 22px system-ui, sans-serif; fill: #475569; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 3; }
+      .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .arrow { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dashed { stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+
+  <text class="title" x="80" y="90">Workspace conventions：障害解析の共通ルール</text>
+  <text class="note" x="80" y="130">この図は、ワークスペースの進め方と、必ず守るルールをまとめています。</text>
+
+  <rect class="panel" x="80" y="180" width="820" height="940"/>
+  <text class="panel-title" x="110" y="230">進め方</text>
+
+  <rect class="box" x="120" y="270" width="740" height="100"/>
+  <text class="box-title" x="150" y="310">1. 受付の整理</text>
+  <text class="box-sub" x="150" y="340">AGENTS.md → case/case.md → case/status.md → share/questions</text>
+
+  <rect class="box" x="120" y="420" width="740" height="100"/>
+  <text class="box-title" x="150" y="460">2. 初回の聞き取り</text>
+  <text class="box-sub" x="150" y="490">intake-triage → customer-intake-ux → clarifying-questions</text>
+
+  <rect class="box" x="120" y="570" width="740" height="100"/>
+  <text class="box-title" x="150" y="610">3. 資料の取り込み</text>
+  <text class="box-sub" x="150" y="640">material-ingestion → material-profiling</text>
+
+  <rect class="box" x="120" y="720" width="740" height="100"/>
+  <text class="box-title" x="150" y="760">4. 解析</text>
+  <text class="box-sub" x="150" y="790">context-extraction → log-analysis → tool-development</text>
+
+  <rect class="box" x="120" y="870" width="740" height="100"/>
+  <text class="box-title" x="150" y="910">5. 記録と報告</text>
+  <text class="box-sub" x="150" y="940">case/evidence → case/hypotheses → case/status → share/report</text>
+
+  <path class="arrow" d="M490 370 L490 420"/>
+  <path class="arrow" d="M490 520 L490 570"/>
+  <path class="arrow" d="M490 670 L490 720"/>
+  <path class="arrow" d="M490 820 L490 870"/>
+
+  <rect class="panel" x="1000" y="180" width="720" height="940"/>
+  <text class="panel-title" x="1030" y="230">必ず守るルール</text>
+
+  <rect class="box" x="1040" y="270" width="640" height="100"/>
+  <text class="box-title" x="1070" y="310">原本は読み取り専用</text>
+  <text class="box-sub" x="1070" y="340">materials/ は変更・削除しない</text>
+
+  <rect class="box" x="1040" y="420" width="640" height="100"/>
+  <text class="box-title" x="1070" y="460">正本はオーケストレーターだけが更新</text>
+  <text class="box-sub" x="1070" y="490">case/ の正本を他の役割は直接書き換えない</text>
+
+  <rect class="box" x="1040" y="570" width="640" height="100"/>
+  <text class="box-title" x="1070" y="610">根拠は追記のみ</text>
+  <text class="box-sub" x="1070" y="640">case/evidence/ は上書きしない</text>
+
+  <rect class="box" x="1040" y="720" width="640" height="100"/>
+  <text class="box-title" x="1070" y="760">IDは再利用しない</text>
+  <text class="box-sub" x="1070" y="790">M- / E- / H- / Q- / D- を使い、訂正は新しいIDで追加</text>
+
+  <rect class="box" x="1040" y="870" width="640" height="100"/>
+  <text class="box-title" x="1070" y="910">本番環境へ接続しない</text>
+  <text class="box-sub" x="1070" y="940">実機操作・外部送信・無制限出力を禁止</text>
+
+  <path class="arrow dashed" d="M860 320 L1040 320"/>
+  <path class="arrow dashed" d="M860 470 L1040 470"/>
+  <path class="arrow dashed" d="M860 620 L1040 620"/>
+  <path class="arrow dashed" d="M860 770 L1040 770"/>
+  <path class="arrow dashed" d="M860 920 L1040 920"/>
+
+  <text class="note" x="80" y="1150">初回は「受付 → 聞き取り」だけを使い、資料が届いてから解析スキルを追加する。</text>
+</svg>

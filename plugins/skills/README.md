@@ -4,11 +4,19 @@
 
 ## 目的
 
-ネットワーク障害の初動解析を、次の3つの柱で支える。
+ネットワーク障害の初動解析を、次の4つの柱で支える。
 
 1. 顧客の曖昧な申告を、少数回の質問で必要情報へ変える
 2. ログや文書を全文読みせず、必要な部分だけを切り取る
 3. 解析結果を、根拠IDと出典付きで再現できる形に保つ
+4. 怒っている顧客にも、誠意と配慮が伝わる文体で対応する
+
+## 共通ルールの図
+
+ワークスペース全体の進め方と、必ず守るルールは、次の図にまとめている。
+
+- [共通ルールの図（SVG）](workspace-conventions.svg)
+- [共通ルールの画像（PNG）](workspace-conventions.png)
 
 ## スキル構成
 
@@ -58,6 +66,7 @@
 ## 補助資料
 
 - [社員向けガイド](staff-guide.md)
+- [共通ルールの図](workspace-conventions.svg)
 - [顧客へのトーン規則](customer-intake-ux/references/tone.md)
 - [質問順序の設計規則](clarifying-questions/references/question-flow.md)
 - [機器・経路の推定規則](clarifying-questions/references/device-inference.md)
