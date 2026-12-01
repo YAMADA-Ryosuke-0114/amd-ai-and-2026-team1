@@ -1,0 +1,9 @@
+Archive:  materials/sample_archive.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       57  2026-12-01 11:33   readme.txt
+    16800  2026-12-01 11:33   var/log/router.log
+      502  2026-12-01 11:33   var/log/router.log.1.gz
+       85  2026-12-01 11:33   ../traversal_probe.txt
+---------                     -------
+    17444                     4 files

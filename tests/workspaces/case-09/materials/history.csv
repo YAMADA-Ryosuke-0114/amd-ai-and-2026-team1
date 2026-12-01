@@ -1,0 +1,5 @@
+case_id,product,version,symptom,env,questions_and_answers,log_signature,final_cause,action,result
+H-2025-031,RTR-X,17.9.x,夜間に一部セグメントのみ新規接続不可,拠点A 100端末 PAT,'追加質問: 影響範囲は?→特定セグメントのみ',%NAT-4-TOOMANY + %NAT-4-DROP,ACL廃棄による該当セグメントの新規フロー遮断,ACL 撤去,解決
+H-2025-112,RTR-Y,17.6.x,朝のピークに Web のみ表示不可,拠点C 200端末 PAT,'追加質問: IP 直叩きは?→可能',DNS サーバーの応答不全,上位 DNS 切替,解決
+H-2026-007,RTR-X,17.9.x,リンク断の反復後、全ユーザーの新規接続不可,拠点B 60端末 PAT,'追加質問: 既存接続は?→継続',%LINK-3-UPDOWN 反復 + %NAT-4-TOOMANY,トランシーバー不良によるリンクフラップ→NAT エントリ残存の蓄積,トランシーバ交換 + tcp-timeout 短縮(3600),解決
+H-2026-044,RTR-Z,16.12.x,終日間欠的に通信断,拠点D 300端末 PAT,'追加質問: パターンは?→不定',WAN 側 ISP 回線品質,ISP 工事対応との調整,部分解決

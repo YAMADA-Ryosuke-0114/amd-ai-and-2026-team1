@@ -1,0 +1,68 @@
+2026-11-17 10:18:00 JST SW-1F-01 %SYS-6-STARTUP: system started, uptime 214 days
+2026-11-17 10:20:55 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:20:58 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:00 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:04 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:07 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:21:08 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:12 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:15 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:17 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:20 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:22 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:25 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:27 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:30 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:31 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:21:33 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:36 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:38 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:41 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:43 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:45 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:48 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:50 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:54 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:54 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:21:57 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:21:59 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:02 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:05 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:08 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:11 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:12 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:22:13 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:15 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:17 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:20 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:22 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:24 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:27 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:30 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:32 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:33 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:22:36 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:39 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:42 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:45 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:47 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:51 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:51 JST SW-1F-01 %LINK-3-UPDOWN: Interface Gi1/0/48, changed state to down
+2026-11-17 10:22:55 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:58 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:22:59 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:02 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:04 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:07 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:10 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:13 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:15 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:18 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:21 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:24 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:26 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:29 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:31 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:32 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:36 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented
+2026-11-17 10:23:38 JST SW-1F-01 %ETH-4-CRCERR: Gi1/0/48 CRC error, input errors counter incremented

@@ -1,0 +1,100 @@
+2026-11-17 10:21:42 JST rtr-br01 %SESSION-6-ABORT: session id=1119 aborted (no FIN received)
+2026-11-17 10:21:42 JST rtr-br01 %SESSION-6-OPEN: session id=1510 opened from 10.10.20.32 to 198.51.100.53:53
+2026-11-17 10:21:42 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.34
+2026-11-17 10:21:42 JST rtr-br01 %SESSION-6-OPEN: session id=1378 opened from 10.10.20.31 to 192.0.2.20:443
+2026-11-17 10:21:43 JST rtr-br01 %SESSION-6-ABORT: session id=1071 aborted (no FIN received)
+2026-11-17 10:21:43 JST rtr-br01 %SESSION-6-OPEN: session id=1174 opened from 10.10.20.59 to 192.0.2.20:443
+2026-11-17 10:21:43 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.19
+2026-11-17 10:21:43 JST rtr-br01 %SESSION-6-ABORT: session id=1504 aborted (no FIN received)
+2026-11-17 10:21:43 JST rtr-br01 %SESSION-6-CLOSE: session id=1488 closed (FIN from 10.10.20.11)
+2026-11-17 10:21:43 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.36
+2026-11-17 10:21:43 JST rtr-br01 %SESSION-6-CLOSE: session id=1159 closed (FIN from 10.10.10.53)
+2026-11-17 10:21:44 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.42
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-CLOSE: session id=1214 closed (FIN from 10.10.10.23)
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-OPEN: session id=1423 opened from 10.10.20.38 to 198.51.100.53:53
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-ABORT: session id=1249 aborted (no FIN received)
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-OPEN: session id=1415 opened from 10.10.10.32 to 192.0.2.20:443
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-CLOSE: session id=1348 closed (FIN from 10.10.20.18)
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-OPEN: session id=1522 opened from 10.10.10.56 to 192.0.2.20:443
+2026-11-17 10:21:44 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.44
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-CLOSE: session id=1267 closed (FIN from 10.10.10.52)
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-OPEN: session id=1436 opened from 10.10.20.23 to 192.0.2.10:443
+2026-11-17 10:21:44 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.60
+2026-11-17 10:21:44 JST rtr-br01 %SESSION-6-CLOSE: session id=1322 closed (FIN from 10.10.20.52)
+2026-11-17 10:21:45 JST rtr-br01 %SESSION-6-ABORT: session id=1545 aborted (no FIN received)
+2026-11-17 10:21:45 JST rtr-br01 %SESSION-6-ABORT: session id=1074 aborted (no FIN received)
+2026-11-17 10:21:45 JST rtr-br01 %SESSION-6-CLOSE: session id=1469 closed (FIN from 10.10.20.60)
+2026-11-17 10:21:45 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.44
+2026-11-17 10:21:45 JST rtr-br01 %SESSION-6-OPEN: session id=1494 opened from 10.10.10.60 to 192.0.2.20:443
+2026-11-17 10:21:45 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.42
+2026-11-17 10:21:45 JST rtr-br01 %SESSION-6-OPEN: session id=1359 opened from 10.10.20.18 to 198.51.100.53:53
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-OPEN: session id=1159 opened from 10.10.20.46 to 192.0.2.20:443
+2026-11-17 10:21:46 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.30
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-OPEN: session id=1198 opened from 10.10.20.34 to 192.0.2.20:443
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-OPEN: session id=1530 opened from 10.10.10.24 to 192.0.2.20:443
+2026-11-17 10:21:46 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.25
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-OPEN: session id=1362 opened from 10.10.10.29 to 192.0.2.10:443
+2026-11-17 10:21:46 JST rtr-br01 %SYS-6-CONFIG: configured from console by netadmin01
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-CLOSE: session id=1280 closed (FIN from 10.10.20.37)
+2026-11-17 10:21:46 JST rtr-br01 %SESSION-6-ABORT: session id=1247 aborted (no FIN received)
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-OPEN: session id=1471 opened from 10.10.20.13 to 192.0.2.10:443
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-ABORT: session id=1109 aborted (no FIN received)
+2026-11-17 10:21:47 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.37
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-OPEN: session id=1207 opened from 10.10.20.21 to 198.51.100.53:53
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-ABORT: session id=1559 aborted (no FIN received)
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-CLOSE: session id=1101 closed (FIN from 10.10.20.25)
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-OPEN: session id=1564 opened from 10.10.10.44 to 192.0.2.10:443
+2026-11-17 10:21:47 JST rtr-br01 %SYS-6-CONFIG: configured from console by netadmin01
+2026-11-17 10:21:47 JST rtr-br01 %SESSION-6-ABORT: session id=1278 aborted (no FIN received)
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-ABORT: session id=1419 aborted (no FIN received)
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-ABORT: session id=1089 aborted (no FIN received)
+2026-11-17 10:21:48 JST rtr-br01 %SYS-6-CONFIG: configured from console by netadmin01
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-OPEN: session id=1454 opened from 10.10.10.42 to 198.51.100.53:53
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-OPEN: session id=1178 opened from 10.10.10.20 to 192.0.2.20:443
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-OPEN: session id=1368 opened from 10.10.10.48 to 192.0.2.10:443
+2026-11-17 10:21:48 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.55
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-OPEN: session id=1489 opened from 10.10.10.25 to 192.0.2.20:443
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-OPEN: session id=1496 opened from 10.10.10.12 to 198.51.100.53:53
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-ABORT: session id=1260 aborted (no FIN received)
+2026-11-17 10:21:48 JST rtr-br01 %SESSION-6-CLOSE: session id=1436 closed (FIN from 10.10.20.20)
+2026-11-17 10:21:48 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.22
+2026-11-17 10:21:49 JST rtr-br01 %SESSION-6-OPEN: session id=1201 opened from 10.10.10.55 to 198.51.100.53:53
+2026-11-17 10:21:49 JST rtr-br01 %SESSION-6-OPEN: session id=1099 opened from 10.10.20.16 to 192.0.2.10:443
+2026-11-17 10:21:49 JST rtr-br01 %SESSION-6-CLOSE: session id=1111 closed (FIN from 10.10.20.12)
+2026-11-17 10:21:49 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.31
+2026-11-17 10:21:49 JST rtr-br01 %SESSION-6-OPEN: session id=1170 opened from 10.10.20.47 to 198.51.100.53:53
+2026-11-17 10:21:49 JST rtr-br01 %SYS-6-CONFIG: configured from console by netadmin01
+2026-11-17 10:21:50 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.35
+2026-11-17 10:21:50 JST rtr-br01 %SESSION-6-OPEN: session id=1569 opened from 10.10.10.51 to 198.51.100.53:53
+2026-11-17 10:21:50 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.39
+2026-11-17 10:21:50 JST rtr-br01 %SESSION-6-OPEN: session id=1422 opened from 10.10.10.25 to 192.0.2.20:443
+2026-11-17 10:21:50 JST rtr-br01 %SESSION-6-CLOSE: session id=1371 closed (FIN from 10.10.20.45)
+2026-11-17 10:21:51 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.22
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1572 opened from 10.10.10.27 to 192.0.2.10:443
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1190 opened from 10.10.20.54 to 198.51.100.53:53
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-ABORT: session id=1114 aborted (no FIN received)
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-ABORT: session id=1521 aborted (no FIN received)
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-ABORT: session id=1168 aborted (no FIN received)
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1401 opened from 10.10.10.18 to 192.0.2.10:443
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1469 opened from 10.10.10.39 to 192.0.2.20:443
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1215 opened from 10.10.20.58 to 192.0.2.10:443
+2026-11-17 10:21:51 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.13
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-OPEN: session id=1440 opened from 10.10.20.16 to 192.0.2.10:443
+2026-11-17 10:21:51 JST rtr-br01 %SESSION-6-ABORT: session id=1334 aborted (no FIN received)
+2026-11-17 10:21:51 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.53
+2026-11-17 10:21:52 JST rtr-br01 %SESSION-6-ABORT: session id=1128 aborted (no FIN received)
+2026-11-17 10:21:52 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.59
+2026-11-17 10:21:52 JST rtr-br01 %SESSION-6-OPEN: session id=1271 opened from 10.10.20.57 to 192.0.2.20:443
+2026-11-17 10:21:52 JST rtr-br01 %SESSION-6-CLOSE: session id=1163 closed (FIN from 10.10.10.59)
+2026-11-17 10:21:52 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.36
+2026-11-17 10:21:53 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.59
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-CLOSE: session id=1553 closed (FIN from 10.10.20.13)
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-ABORT: session id=1451 aborted (no FIN received)
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-ABORT: session id=1519 aborted (no FIN received)
+2026-11-17 10:21:53 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.10.43
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-OPEN: session id=1079 opened from 10.10.10.20 to 198.51.100.53:53
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-OPEN: session id=1104 opened from 10.10.10.51 to 198.51.100.53:53
+2026-11-17 10:21:53 JST rtr-br01 %SESSION-6-OPEN: session id=1182 opened from 10.10.20.29 to 192.0.2.10:443
+2026-11-17 10:21:54 JST rtr-br01 %LINK-3-UPDOWN: Interface Gi0/0/1, changed state to down
+2026-11-17 10:21:54 JST rtr-br01 %LINEPROTO-5-UPDOWN: Line protocol on Interface Gi0/0/1, changed state to down
+2026-11-17 10:21:54 JST rtr-br01 %DHCPD-6-LEASE: DHCP lease assigned to 10.10.20.58
