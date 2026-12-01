@@ -87,9 +87,28 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-| エージェント | 役割 |
-|---|---|
-| [intake-agent](agents/intake-agent.md) | 初回申告を記録し、次に聞く1問を顧客向け文面にして承認待ちで返す。原因の推定はしない |
+このプラグインは、解析全体を6エージェントで回す。
+
+| # | エージェント | 役割 |
+|---:|---|---|
+| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、正本更新、結果統合 |
+| 2 | [intake-agent](agents/intake-agent.md) | 初回申告の記録と顧客向け質問案の作成 |
+| 3 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
+| 4 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
+| 5 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
+| 6 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
+
+### 進行の基本順序
+
+1. `orchestrator-agent`
+2. `intake-agent`
+3. `material-ingestion-agent`
+4. `material-profiling-agent`
+5. `tool-development-agent`
+6. `log-analysis-agent`
+
+各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。  
+6エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
 
 ## カスタムエージェントの追加
 
