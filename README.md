@@ -1,1 +1,16 @@
 # amd-ai-and-2026-team1
+
+ネットワーク障害解析AIエージェント用のリポジトリ。
+
+## スキル構成
+
+障害解析に使うスキル一覧と構成図は、次のページにまとめている。
+
+- [plugins/skills/README.md](plugins/skills/README.md)
+- [plugins/skills/skill-map.svg](plugins/skills/skill-map.svg)
+
+## 目的
+
+1. 顧客の曖昧な初回申告を、少数回の質問で必要情報へ変える
+2. ログや文書を全文読みせず、必要な部分だけを切り取る
+3. 解析結果を、根拠IDと出典付きで再現できる形に保つ
