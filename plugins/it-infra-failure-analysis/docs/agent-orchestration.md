@@ -47,19 +47,24 @@
 
 ```text
 orchestrator-agent
-   └── intake-agent
+   ├── intake-agent
+   └── material-ingestion-agent（資料が既にある場合）
 ```
 
 - `intake-agent`：顧客原文の記録と質問案
+- 資料が既に届いている場合は、`material-ingestion-agent`を並行して使ってよい
+- 資料がまだない場合は、`material-ingestion-agent`は待つ
 
 ### 4.2 資料が届いた段階
 
 ```text
 orchestrator-agent
+   ├── intake-agent（継続中の場合）
    └── material-ingestion-agent
 ```
 
 - `material-ingestion-agent`：原本の取り込み
+- `intake-agent`がまだ進行中であれば、並行して続けてよい
 - 取り込みが完了するまで、`material-profiling-agent`は待つ
 
 ### 4.3 資料調査の段階

@@ -37,6 +37,7 @@ description: 障害解析全体の進行を管理する統括エージェント�
 1. **初回申告**
    - `intake-agent`へ委任する
    - 顧客原文、影響範囲、発生時刻、不足情報を整理する
+   - 資料が既に届いている場合は、`material-ingestion-agent`を並行して使ってよい
 2. **資料取り込み**
    - `material-ingestion-agent`へ委任する
    - 原本の登録、展開、台帳更新を確認する
@@ -56,7 +57,8 @@ description: 障害解析全体の進行を管理する統括エージェント�
 
 | 段階 | 並行してよいエージェント |
 |---|---|
-| 初回 | `intake-agent` |
+| 初回（資料あり） | `intake-agent`、`material-ingestion-agent` |
+| 初回（資料なし） | `intake-agent` |
 | 資料あり | `material-ingestion-agent` |
 | 資料調査 | `material-profiling-agent` |
 | 解析 | `tool-development-agent`、`log-analysis-agent` |
