@@ -9,7 +9,7 @@ description: 顧客がITに詳しくない前提で、1回1問・操作手順だ
 
 ## 前提
 
-最初に `../workspace-conventions/SKILL.md` を適用する。初回申告の整理は`../intake-triage/SKILL.md`を使う。質問の順序は`../clarifying-questions/SKILL.md`と`../clarifying-questions/references/question-flow.md`に従い、このスキルは顧客へ送る1通の文面だけを作る。
+最初に `../workspace-conventions/SKILL.md` を適用する。初回申告の整理は`../intake-triage/SKILL.md`を使う。質問の順序は`../clarifying-questions/SKILL.md`と`../clarifying-questions/references/question-flow.md`に従い、機器・経路の推定は`../clarifying-questions/references/device-inference.md`を参照する。このスキルは顧客へ送る1通の文面だけを作る。
 
 ## 手順
 

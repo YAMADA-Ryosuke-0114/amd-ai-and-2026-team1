@@ -5,7 +5,7 @@ description: 顧客の「繋がらない」などの曖昧な初回申告を、�
 
 # Clarifying questions
 
-初回申告の曖昧さをそのまま解析へ持ち込まず、不足情報を特定の質問へ変える。質問は「原因を特定するための情報」を引き出す手段であり、質問自体が解析の結論を作らない。質問の**内容と順序**はこのスキルで決め、顧客への**文面**は`../customer-intake-ux/SKILL.md`へ委ねる。順序の詳細は`references/question-flow.md`を使う。
+初回申告の曖昧さをそのまま解析へ持ち込まず、不足情報を特定の質問へ変える。質問は「原因を特定するための情報」を引き出す手段であり、質問自体が解析の結論を作らない。質問の**内容と順序**はこのスキルで決め、顧客への**文面**は`../customer-intake-ux/SKILL.md`へ委ねる。順序の詳細は`references/question-flow.md`を、機器・経路の推定は`references/device-inference.md`を使う。
 
 ## 前提
 

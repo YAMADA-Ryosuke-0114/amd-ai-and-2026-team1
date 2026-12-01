@@ -59,5 +59,6 @@
 
 - [顧客へのトーン規則](customer-intake-ux/references/tone.md)
 - [質問順序の設計規則](clarifying-questions/references/question-flow.md)
+- [機器・経路の推定規則](clarifying-questions/references/device-inference.md)
 - [ルーター代表デモの解析観点](log-analysis/references/network-router-demo.md)
 - [状態ファイルの雛形](workspace-conventions/references/templates.md)
