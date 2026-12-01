@@ -1,0 +1,6 @@
+{
+  "name": "it-infra-failure-analysis",
+  "version": "0.1.0",
+  "description": "ITインフラ（ネットワーク）障害の初動解析を支えるスキル集。顧客申告の聞き取り、資料の取り込み、ログ解析、根拠付きの結果整理までを扱う。",
+  "author": "amd-ai-and-2026-team1"
+}

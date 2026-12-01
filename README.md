@@ -6,9 +6,9 @@
 
 障害解析に使うスキル一覧と構成図は、次のページにまとめている。
 
-- [plugins/skills/README.md](plugins/skills/README.md)
-- [plugins/skills/skill-map.svg](plugins/skills/skill-map.svg)
-- [plugins/skills/staff-guide.md](plugins/skills/staff-guide.md)
+- [plugins/it-infra-failure-analysis/README.md](plugins/it-infra-failure-analysis/README.md)
+- [plugins/it-infra-failure-analysis/docs/skill-map.svg](plugins/it-infra-failure-analysis/docs/skill-map.svg)
+- [plugins/it-infra-failure-analysis/docs/staff-guide.md](plugins/it-infra-failure-analysis/docs/staff-guide.md)
 
 ## 目的
 
