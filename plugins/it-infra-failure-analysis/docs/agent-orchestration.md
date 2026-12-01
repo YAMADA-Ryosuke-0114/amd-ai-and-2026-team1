@@ -216,3 +216,38 @@ orchestrator-agent
 - 質問回数が減ったか
 - 根拠IDの付与が一貫しているか
 - 未確認事項が放置されていないか
+
+---
+
+## 11. 調査・検証・報告の5エージェント
+
+受付から解析までの5エージェントに加えて、次の5エージェントがある。統括エージェントは、下位診断をこれらへ委任する。
+
+| エージェント | 委任する条件 | 主な出力先 |
+|---|---|---|
+| `timeline-organizer` | 複数資料の時刻が揃った | `work/`（時系列の案） |
+| `doc-investigator` | 設定とログの整合、仕様の確認が必要 | `case/evidence/`、`knowledge/` |
+| `case-researcher` | 過去の類似事例を調べたい | `knowledge/` |
+| `challenger` | 結論の案ができた | `scratchpads/challenger/`、`case/evidence/` |
+| `reporter` | 検証が済み、報告書を作る | `share/report/` |
+
+`timeline-organizer`、`doc-investigator`、`case-researcher`は並行してよい。`challenger`の指摘が残っているまま、`reporter`の報告書を確定しない。
+
+品質管理（検査）を担当するエージェントが追加された場合は、報告を確定する前に検査を依頼する。
+
+## 12. 実行時の注意：スキルの置き場所
+
+OpenHands SDK 1.65.0で実際に動かして確認した内容。
+
+- エージェント定義の先頭（フロントマター）に `skills:` を書くと、OpenHandsはそのスキルを**作業フォルダの `.agents/skills/`**、または利用者の `~/.agents/skills/` から探す。プラグインの `skills/` は探さない。
+- 見つからない場合、そのエージェントは登録されず、読み飛ばされる（「Skill 'workspace-conventions' not found but was given to agent」という警告が出る）。エラーで止まらないため、気づきにくい。
+- 現在、`skills:` を持つのは上の5エージェント。プラグインを読み込んだだけの状態では、この5件が読み飛ばされ、登録されるのは残りの5件だけになる。
+- 対処：作業フォルダの `.agents/skills/` へ、プラグインの `skills/` をコピーしておく。こうすると10エージェントすべてが登録される。`app/` のWebアプリは、案件ごとの作業フォルダを作るときに、このコピーを自動で行う。
+
+登録されたエージェントは、次のように確かめられる。
+
+```python
+from openhands.sdk.subagent.registry import get_registered_agent_definitions
+
+print(sorted(d.name for d in get_registered_agent_definitions()))
+```

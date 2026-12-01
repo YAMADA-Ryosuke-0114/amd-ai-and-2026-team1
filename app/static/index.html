@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>障害受付と解析の経過</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="page">
+  <header class="site-header">
+    <h1>障害受付と解析の経過</h1>
+    <p class="mode" id="mode-label" role="status">モードを確認しています…</p>
+  </header>
+
+  <div class="notice practice-banner" id="practice-banner" role="note" hidden>
+    <p class="notice-title">練習モード：実際の解析は行いません</p>
+    <p>画面の流れを試すための見本が流れます。モデルには接続しません。表示される内容は、実際の解析結果ではありません。</p>
+  </div>
+
+  <main id="main">
+    <noscript>
+      <p class="error-box">この画面はJavaScriptを使います。有効にしてから、読み込み直してください。</p>
+    </noscript>
+    <p class="error-box" id="load-error" role="alert" hidden></p>
+
+    <section id="intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">1. 障害の内容を記入する</h2>
+      <p class="lead">分かる範囲で記入してください。分からない項目は空欄のままで構いません（空欄は「不明」として扱います）。送信すると、同じ画面に解析の経過が表示されます。</p>
+      <div class="notice" role="note" aria-labelledby="notice-title">
+        <p class="notice-title" id="notice-title">書かない情報</p>
+        <p>顧客名、個人名、IPアドレス、ホスト名、パスワードなどは書かず、「拠点A」「端末1」のように置き換えてください。添付する資料も同じです。</p>
+      </div>
+
+      <form id="intake-form" autocomplete="off" novalidate>
+        <p class="count">記入済み <span class="js-filled">0</span>／<span class="js-total">0</span> 項目</p>
+        <div id="sections"></div>
+
+        <fieldset>
+          <legend>資料の添付（任意）</legend>
+          <label for="file-input">添付する資料を選ぶ（複数選択できます）</label>
+          <p class="help" id="file-help">ログ、設定ファイルなど。1件あたり20MBまで、10件まで添付できます。</p>
+          <input type="file" id="file-input" multiple aria-describedby="file-help">
+          <p class="warn" id="file-warn" role="status"></p>
+          <ul class="file-list" id="file-list" aria-label="選んだ資料"></ul>
+        </fieldset>
+
+        <section class="result" aria-labelledby="submit-title">
+          <h3 id="submit-title">送信</h3>
+          <p class="count">記入済み <span class="js-filled">0</span>／<span class="js-total">0</span> 項目</p>
+          <div class="confirm" id="ip-confirm" role="group" aria-labelledby="ip-confirm-text" hidden>
+            <p id="ip-confirm-text"></p>
+            <div class="buttons">
+              <button type="button" id="btn-ip-back">戻って直す</button>
+              <button type="button" class="danger" id="btn-ip-send">このまま送信する</button>
+            </div>
+          </div>
+          <div class="buttons">
+            <button type="submit" class="primary" id="btn-submit" disabled>送信して解析を始める</button>
+          </div>
+          <p class="status" id="submit-status" role="status"></p>
+        </section>
+      </form>
+    </section>
+
+    <section id="progress" aria-labelledby="progress-title" hidden>
+      <h2 id="progress-title" tabindex="-1">2. 解析の経過</h2>
+
+      <details class="submitted">
+        <summary>送信した記入内容を見る</summary>
+        <pre id="submitted-markdown" tabindex="0">（解析が始まると、ここに表示されます）</pre>
+      </details>
+
+      <div class="statusbar" id="statusbar" data-state="running">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="state" id="state-label">状態：実行中</span>
+        <span class="state-note" id="state-practice" hidden>練習モード（見本を表示中）</span>
+        <span class="state-note conn" id="conn-label" hidden></span>
+      </div>
+      <p class="vh" id="live" role="status" aria-live="polite"></p>
+
+      <ol class="timeline" id="timeline" aria-label="解析の経過"></ol>
+
+      <form class="result reply" id="reply-form" autocomplete="off" novalidate>
+        <label for="reply-input">エージェントへの返信</label>
+        <p class="help" id="reply-help"></p>
+        <textarea id="reply-input" rows="4" aria-describedby="reply-help"></textarea>
+        <div class="buttons">
+          <button type="submit" class="primary" id="btn-reply" disabled>返信を送る</button>
+        </div>
+        <p class="status" id="reply-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -46,12 +46,13 @@ ITインフラ（ネットワーク）障害の初動解析を支える OpenHand
 
 #### 障害受付フォームでまとめて受け取る
 
-相手が技術担当者で、初回に多くの情報を出せる場合は、フォーム（9セクション・29項目）で一度に受け取る。OpenHandsのチャットには入力欄を並べる機能がないため、次の2通りを用意している。
+相手が技術担当者で、初回に多くの情報を出せる場合は、フォーム（8セクション・18項目。ほとんどが自由記述）で一度に受け取る。OpenHandsのチャットには入力欄を並べる機能がないため、次の3通りを用意している。
 
 | 方法 | 手順 |
 |---|---|
 | チャットの中で記入する | チャットに `/it-infra-failure-analysis:intake` と入力する。記入用のフォームが表示されるので、書き込んでそのまま送る |
 | 入力欄のある画面で記入する | [docs/intake-form.html](docs/intake-form.html) をブラウザで開いて記入し、「記入結果を作る」→「コピーする」の順に押して、チャットへ貼り付ける |
+| 記入から解析の経過まで、同じ画面で行う | リポジトリの [app/](../../app/README.md) のWebアプリを起動してリンクを開く。記入して送信すると、解析の経過が同じ画面に流れ、質問にもそこで答えられる |
 
 どちらも、送られたフォームを記録して「確認済み」「不明」「資料待ち」に分け、書かれていない項目だけを追加で聞く。入力画面は1ファイルで完結し、記入内容の保存も送信もしない。
 
@@ -106,38 +107,32 @@ it-infra-failure-analysis/
 
 ## カスタムエージェント
 
-このプラグインは、解析全体を5エージェントで回す。
+このプラグインは、解析全体を10エージェントで回す。
 
 | # | エージェント | 役割 |
 |---:|---|---|
-| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、下位診断スキル指示、正本更新、結果統合 |
+| 1 | [orchestrator-agent](agents/orchestrator-agent.md) | 進行管理、並行制御、委任、正本更新、結果統合 |
 | 2 | [material-ingestion-agent](agents/material-ingestion-agent.md) | 原本の安全な取り込みと台帳登録 |
 | 3 | [material-profiling-agent](agents/material-profiling-agent.md) | 資料の形式・期間・時刻表現の把握 |
 | 4 | [tool-development-agent](agents/tool-development-agent.md) | 解析プログラムとテストの整備 |
 | 5 | [log-analysis-agent](agents/log-analysis-agent.md) | 集計、対応付け、異常開始点、根拠登録 |
+| 6 | [timeline-organizer](agents/timeline-organizer.md) | 事象を同じ時間軸へ並べ、因果関係の候補を出す |
+| 7 | [doc-investigator](agents/doc-investigator.md) | 設定とログの照合、マニュアルでの仕様確認 |
+| 8 | [case-researcher](agents/case-researcher.md) | 対応履歴から類似事例を探し、類似点と相違点を整理する |
+| 9 | [challenger](agents/challenger.md) | 結論を否定する立場から、見落としと矛盾を調べる |
+| 10 | [reporter](agents/reporter.md) | 事実と推測を書き分けた報告書を作る |
 
 ### 進行の基本順序
 
-1. `orchestrator-agent`
-2. `material-ingestion-agent`
-3. `material-profiling-agent`
-4. `tool-development-agent`
-5. `log-analysis-agent`
-
-初回受付は、`orchestrator-agent`が`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
-
-### 下位診断スキル
-
-解析後半で、次のスキルを`orchestrator-agent`の指示に従って使う。
-
-1. `timeline-correlation`
-2. `knowledge-lookup`
-3. `config-review`
-4. `hypothesis-verification`
-5. `reporting`
+1. `orchestrator-agent`が受付を行う（障害受付フォーム、または1問ずつの質問）
+2. `material-ingestion-agent` → `material-profiling-agent`
+3. `tool-development-agent`と`log-analysis-agent`（並行）
+4. `timeline-organizer`、`doc-investigator`、`case-researcher`（並行）
+5. `challenger`の検証
+6. `reporter`の報告書
 
 各エージェントの入力・出力・使用スキル・完了条件・失敗時の扱いは、[エージェント詳細](docs/agents.md)にまとめている。  
-5エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。
+受付から解析までの5エージェントの並行実行、依存関係、書き込み権限、競合回避の規則は、[エージェント構成と並行実行](docs/agent-orchestration.md)にまとめている。調査・検証・報告の5エージェントの詳細は、各エージェントの定義ファイルにある。
 
 ## カスタムエージェントの追加
 

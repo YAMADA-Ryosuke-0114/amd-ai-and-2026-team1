@@ -241,80 +241,64 @@
 <script type="application/json" id="intake-form-schema">
 {
   "title": "障害受付フォーム",
-  "form_version": 1,
+  "form_version": 2,
   "sections": [
     {
       "title": "1. 対象機器",
       "fields": [
         {"label": "製品名・型番", "type": "text", "placeholder": "例：ルーター 型番XX-1000"},
-        {"label": "ソフトウェアバージョン", "type": "text", "placeholder": "例：バージョン 10.2"},
-        {"label": "機器の役割", "type": "text", "placeholder": "例：拠点Aのインターネット出口のルーター"},
-        {"label": "冗長構成", "type": "select", "options": ["あり", "なし", "不明"]}
+        {"label": "ソフトウェアバージョン", "type": "text", "placeholder": "例：10.2.3"},
+        {"label": "機器の役割と構成", "type": "textarea", "placeholder": "例：拠点AのWANルーター。冗長なし。光回線1本、NATあり"}
       ]
     },
     {
-      "title": "2. 事象",
+      "title": "2. 起きていること",
       "fields": [
-        {"label": "症状の種類", "type": "select", "options": ["全通信不可", "一部通信不可", "断続的に切れる", "遅い", "その他"]},
-        {"label": "症状の詳細", "type": "textarea", "placeholder": "例：端末1から社外のサイトを開けない。社内のサーバーには届く。"},
-        {"label": "発生日時", "type": "text", "placeholder": "例：2026-11-17 09:30 JST"},
+        {"label": "症状", "type": "textarea", "placeholder": "例：一部の端末だけ社外のサイトを開けない。開けている端末は使い続けられている"},
+        {"label": "発生日時", "type": "text", "placeholder": "例：2026-11-17 09:30 JST ごろから"},
         {"label": "現在の状態", "type": "select", "options": ["継続中", "復旧済み", "断続的", "不明"]},
-        {"label": "復旧日時", "type": "text", "placeholder": "例：2026-11-17 10:15 JST（復旧していなければ空欄）"},
-        {"label": "再現性", "type": "select", "options": ["常時", "時間帯による", "操作で再現", "不明"]}
+        {"label": "再現する条件", "type": "textarea", "placeholder": "例：午前中に多い。端末を再起動すると一時的に直る"}
       ]
     },
     {
       "title": "3. 影響範囲",
       "fields": [
-        {"label": "影響を受ける範囲", "type": "select", "options": ["全体", "特定セグメント", "特定端末", "不明"]},
-        {"label": "影響の規模", "type": "text", "placeholder": "例：拠点Aの端末 約30台"},
-        {"label": "影響する通信", "type": "select", "options": ["新規接続のみ", "既存接続も", "特定の宛先・プロトコルのみ", "不明"]},
-        {"label": "影響を受けていない範囲", "type": "text", "placeholder": "例：拠点Bは正常。社内どうしの通信は正常"}
+        {"label": "影響を受けている範囲", "type": "textarea", "placeholder": "例：2階のセグメントの約40台のうち15台ほど"},
+        {"label": "影響を受けていない範囲", "type": "textarea", "placeholder": "例：1階のセグメントと、社内サーバーへの通信は問題ない"},
+        {"label": "通信の種類による違い", "type": "textarea", "placeholder": "例：新しく接続する通信だけ失敗する。接続済みの通信は続いている"}
       ]
     },
     {
-      "title": "4. 直前の変更",
+      "title": "4. 直前の変更・作業",
       "fields": [
-        {"label": "設定変更", "type": "text", "placeholder": "例：なし／前日にフィルターの設定を追加"},
-        {"label": "機器交換・増設", "type": "text", "placeholder": "例：なし／先週スイッチ1を交換"},
-        {"label": "回線・配線作業", "type": "text", "placeholder": "例：なし／前日に回線事業者の工事"},
-        {"label": "ソフトウェア更新", "type": "text", "placeholder": "例：なし／先週ファームウェアを更新"}
+        {"label": "変更・作業の内容", "type": "textarea", "placeholder": "例：前日にWAN側のケーブルを差し替えた。設定変更とソフトウェア更新はなし"}
       ]
     },
     {
-      "title": "5. ネットワーク構成",
+      "title": "5. 実施済みの対処",
       "fields": [
-        {"label": "WAN回線の種類", "type": "text", "placeholder": "例：光回線（PPPoE）、専用線、モバイル回線"},
-        {"label": "NATの利用", "type": "select", "options": ["あり", "なし", "不明"]},
-        {"label": "構成情報の提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]}
+        {"label": "実施した対処と結果", "type": "textarea", "placeholder": "例：端末の再起動：一時的に直るが再発。ルーターの再起動：未実施"}
       ]
     },
     {
-      "title": "6. 実施済みの対処",
+      "title": "6. 提供できる資料",
       "fields": [
-        {"label": "実施した対処と結果", "type": "textarea", "placeholder": "例：機器を再起動したが変わらない。ケーブルを差し替えたが変わらない。"}
+        {"label": "提供できる資料", "type": "textarea", "placeholder": "例：ルーターのログと設定ファイルは提供できる。構成図は確認中"},
+        {"label": "ログの対象期間", "type": "text", "placeholder": "例：2026-11-17 08:00〜12:00"},
+        {"label": "機器の時刻", "type": "text", "placeholder": "例：JST。実際より約2分進んでいる"}
       ]
     },
     {
-      "title": "7. 提供できる資料",
-      "fields": [
-        {"label": "ログの提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]},
-        {"label": "ログの対象期間", "type": "text", "placeholder": "例：2026-11-17 09:00〜11:00 JST"},
-        {"label": "設定ファイルの提供", "type": "select", "options": ["提供できる", "提供できない", "確認中"]},
-        {"label": "機器の時刻", "type": "select+text", "options": ["正確", "ずれあり", "不明"], "text_label": "補足（タイムゾーンなど）", "placeholder": "例：JST。5分ほど遅れている"}
-      ]
-    },
-    {
-      "title": "8. 緊急度",
+      "title": "7. 緊急度",
       "fields": [
         {"label": "業務への影響", "type": "select", "options": ["高", "中", "低"]},
-        {"label": "回答の希望期限", "type": "text", "placeholder": "例：2026-11-18 12:00 JST"}
+        {"label": "回答の希望期限", "type": "text", "placeholder": "例：本日17時まで"}
       ]
     },
     {
-      "title": "9. その他",
+      "title": "8. その他",
       "fields": [
-        {"label": "自由記述", "type": "textarea", "placeholder": "例：上の項目に当てはまらない気づき"}
+        {"label": "自由記述", "type": "textarea", "placeholder": "気づいたこと、気になっていることを自由に"}
       ]
     }
   ]

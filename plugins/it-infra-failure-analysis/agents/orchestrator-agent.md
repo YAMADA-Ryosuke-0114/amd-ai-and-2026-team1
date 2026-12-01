@@ -26,23 +26,32 @@ description: 障害解析全体の進行を管理する統括エージェント�
 9. `hypothesis-verification`：仮説と反証の管理指示
 10. `reporting`：事実・推測・不明を分けた報告書作成指示
 
-## 5エージェント構成
+## エージェント構成
 
-このプラグインは、次の5エージェントで解析全体を回す。
+このプラグインは、次の10エージェントで解析全体を回す。
 
 | # | エージェント | 主な役割 |
 |---:|---|---|
-| 1 | `orchestrator-agent` | 進行管理、並行制御、下位スキル指示、正本更新、結果統合 |
+| 1 | `orchestrator-agent` | 進行管理、並行制御、委任、正本更新、結果統合 |
 | 2 | `material-ingestion-agent` | 原本の安全な取り込みと台帳登録 |
 | 3 | `material-profiling-agent` | 資料の形式・期間・時刻表現の把握 |
 | 4 | `tool-development-agent` | 解析プログラムとテストの整備 |
 | 5 | `log-analysis-agent` | 集計、対応付け、異常開始点、根拠登録 |
+| 6 | `timeline-organizer` | 事象を同じ時間軸へ並べ、因果関係の候補を出す |
+| 7 | `doc-investigator` | 設定とログの照合、マニュアルでの仕様確認 |
+| 8 | `case-researcher` | 対応履歴から類似事例を探し、類似点と相違点を整理する |
+| 9 | `challenger` | 結論を否定する立場から、見落としと矛盾を調べる |
+| 10 | `reporter` | 事実と推測を書き分けた報告書を作る |
 
 初回受付は、このエージェントが`intake-triage`、`customer-intake-ux`、`clarifying-questions`を直接使って扱う。
+
+品質管理（検査）を担当するエージェントが追加されている場合は、報告を確定する前にそのエージェントへ検査を依頼する。指摘は該当するエージェントへ差し戻し、直ってから先へ進む。
 
 ## 進行の基本順序
 
 1. **初回申告**
+   - 記入済みの障害受付フォーム（「# 障害受付フォーム」で始まる内容）が届いた場合は、そのまま`intake-triage`で記録し、書かれていない項目だけを追加で聞く
+   - 申告が曖昧で、相手が技術担当者の場合は、質問を重ねる前に障害受付フォーム（`/it-infra-failure-analysis:intake`）を提示する
    - `intake-triage`で申告を整理する
    - `customer-intake-ux`と`clarifying-questions`で質問文面を作る
    - 資料が既に届いている場合は、`material-ingestion-agent`を並行して使ってよい
@@ -110,18 +119,30 @@ description: 障害解析全体の進行を管理する統括エージェント�
 「今、どの機器で何を試したときに、どのようになりましたか。分かる範囲で書いてください。」
 ```
 
-## 下位診断スキルへの指示
+## 下位診断の委任
 
-このエージェントは、下位診断スキルを直接実行しない。  
-次の条件で、該当スキルを使うようエージェントへ指示する。
+このエージェントは、下位診断を直接実行しない。  
+次の条件で、担当のエージェントへ委任する。担当のエージェントが使えない場合だけ、右端の代わりの方法を使う。
 
-| 条件 | 使うスキル | 指示先 |
-|---|---|---|
-| 複数資料の時刻が揃った | `timeline-correlation` | `log-analysis-agent` |
-| マニュアルや過去事例が必要 | `knowledge-lookup` | `log-analysis-agent`または自ら |
-| 設定とログの整合を確認する | `config-review` | `log-analysis-agent` |
-| 仮説と反証を管理する | `hypothesis-verification` | 自らまたは`log-analysis-agent` |
-| 報告書を作る | `reporting` | 自ら |
+| 条件 | 委任先 | 使うスキル | 代わりの方法 |
+|---|---|---|---|
+| 複数資料の時刻が揃った | `timeline-organizer` | `timeline-correlation` | `log-analysis-agent`へ指示する |
+| 設定とログの整合、仕様の確認が必要 | `doc-investigator` | `config-review`、`knowledge-lookup` | `log-analysis-agent`へ指示する |
+| 過去の類似事例を調べたい | `case-researcher` | `knowledge-lookup` | 自ら調べる |
+| 結論の案ができた | `challenger` | `hypothesis-verification` | 自ら反証を探す |
+| 報告書を作る | `reporter` | `reporting` | 自ら作る |
+
+仮説の状態（`case/hypotheses.md`）は、`challenger`の指摘と各エージェントの根拠を受けて、このエージェントが更新する。
+
+## 経過の伝え方
+
+利用者は、解析の経過を画面で読みながら待つ。作業の節目ごとに、次の3点を1〜2文で述べる。
+
+1. いま何をするか（例：ルーターのログから、リンクの切断と復旧を時間帯別に数える）
+2. なぜそれをするか（例：症状の開始時刻より前に変化があったかを確かめるため）
+3. 何が分かったか（事実と推測を分け、根拠IDを添える）
+
+委任するときは、委任先と目的を先に述べてから委任する。長い生データや全件一覧は述べない。
 
 ## 同時並行の制御
 
@@ -132,15 +153,15 @@ description: 障害解析全体の進行を管理する統括エージェント�
 | 初回（資料あり） | `material-ingestion-agent` |
 | 資料調査 | `material-profiling-agent` |
 | 解析 | `tool-development-agent`、`log-analysis-agent` |
-| 下位診断 | `timeline-correlation`、`knowledge-lookup`、`config-review` |
-| 最終 | `hypothesis-verification`、`reporting` |
+| 下位診断 | `timeline-organizer`、`doc-investigator`、`case-researcher` |
+| 最終 | `challenger`の検証 → `reporter`の報告書 |
 
 ### 並行してはいけない組み合わせ
 
 - `material-ingestion-agent`と`material-profiling-agent`を同じ資料に対して同時に実行しない
 - `tool-development-agent`と`log-analysis-agent`が同じ出力ファイルへ書かない
 - 複数エージェントが`case/`の正本を同時に更新しない
-- `hypothesis-verification`と`reporting`を同時に確定しない
+- `challenger`の指摘が残っているまま、`reporter`の報告書を確定しない
 
 ### 競合の回避
 
@@ -170,9 +191,9 @@ description: 障害解析全体の進行を管理する統括エージェント�
 
 ## 完了条件
 
-- 5エージェントの役割が重複なく割り当てられている
+- 各エージェントの役割が重複なく割り当てられている
 - 各エージェントの入力・出力・完了条件が明確である
-- 下位診断スキルの使いどころが指示されている
+- 下位診断の委任先が決まっている
 - 並行実行と直列実行の区別が明確である
 - `case/`の更新権限がこのエージェントに集中している
 - 未確認事項が`Q-xxx`として残っている
